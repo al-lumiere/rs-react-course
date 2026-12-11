@@ -6,15 +6,24 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+
+import { Header } from './components/Header/Header';
+import styles from './App.module.css';
+
 export function App() {
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <div className={styles.app}>
+      <Header />
+      <main>
+        <section className={styles.searchSection}>
+          <p className={styles.searchDesc}>Your weather, in color</p>
+          <h1>
+            <span>See how it</span>
+            <em>feels.</em>
+          </h1>
+          <p className={styles.searchIntro}>Find your city. Feel the temperature in color.</p>
+        </section>
+      </main>
+    </div>
   );
 }

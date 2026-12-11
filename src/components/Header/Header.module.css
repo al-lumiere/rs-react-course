@@ -1,0 +1,54 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--content-max-width);
+  height: 92px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-family: var(--font-pixel);
+  font-size: 26px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.04em;
+  font-variation-settings: 'ROND' 0;
+}
+
+.brandMark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 2px 0 7px 1px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.liveStatus {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #565550;
+  font-size: 13px;
+  font-family: var(--font-body);
+  font-variation-settings: 'opsz' 14;
+}
+
+.liveStatus i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2b9a68;
+  box-shadow: 0 0 0 5px rgb(43 154 104 / 10%);
+}

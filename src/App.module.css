@@ -1,0 +1,53 @@
+.app {
+  margin: 0 auto;
+  padding: 0 5vw;
+}
+
+.searchSection {
+  padding: 72px 0 48px;
+  text-align: center;
+}
+
+.searchDesc {
+  margin-bottom: 14px;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: clamp(56px, 8vw, 104px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.075em;
+}
+
+h1 em {
+  order: 2;
+  display: inline-block;
+  margin-left: 0.19em;
+  color: var(--color-accent);
+  font-family: var(--font-pixel);
+  font-size: clamp(64px, 8.75vw, 112px);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  font-variation-settings: 'ROND' 0;
+}
+
+.searchIntro {
+  max-width: 570px;
+  margin: 21px auto 27px;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  font-family: var(--font-body);
+  font-variation-settings: 'opsz' 14;
+  line-height: 1.6;
+}

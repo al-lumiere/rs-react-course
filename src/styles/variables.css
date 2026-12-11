@@ -1,0 +1,14 @@
+:root {
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
+  --font-pixel: 'Doto', monospace;
+  --color-background: #f3f1ed;
+  --color-text: #211e1a;
+  --color-text-secondary: #65635e;
+  --color-text-muted: #77746d;
+  --color-accent: #5965c8;
+  --color-border: rgb(23 23 22 / 12%);
+  --color-error: #a43d5f;
+  --radius-pill: 999px;
+  --content-max-width: 1440px;
+}

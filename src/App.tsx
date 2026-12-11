@@ -8,6 +8,7 @@
  */
 
 import { Header } from './components/Header/Header';
+import { Footer } from './components/Footer/Footer';
 import styles from './App.module.css';
 
 export function App() {
@@ -24,6 +25,7 @@ export function App() {
           <p className={styles.searchIntro}>Find your city. Feel the temperature in color.</p>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }

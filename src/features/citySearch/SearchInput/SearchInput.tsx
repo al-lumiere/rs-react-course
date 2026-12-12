@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import type { SubmitEvent } from 'react';
 import SearchIcon from '../../../assets/search.svg';
+import type { Unit } from '../../../types';
 import styles from './SearchInput.module.css';
-
-type Unit = 'C' | 'F';
 
 type SearchInputProps = {
   loading: boolean;

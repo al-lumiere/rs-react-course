@@ -122,3 +122,61 @@
 ## 2026-12-12 — Search form test results
 
 The student added four `SearchInput` tests covering submission with Search and Enter, blank or whitespace-only input, and the disabled Search button during loading. All five project tests passed locally. Statement coverage reached 92.3%, and all configured coverage thresholds passed.
+
+## 2026-12-12 — Search result row
+
+- **Did:** Created files for `SearchResult` and its tests.
+- **Options considered:** Keep a separate `SearchResults` list component or render one `SearchResult` per entry in `CitySearch`. Reading in `docs/TASK.md`, Features 2–4.
+- **Decision & justification:** Use `SearchResult` for «одна строка». The student wants `CitySearch` to render `SearchInput` alongside an «array из search result».
+- **Concepts explained:** The parent renders a row for each result using stable keys. Each row displays one location and exposes its Add City action.
+- **TODO:** Define the row props and decide where to format the temperature.
+- **Skills used:** /composition-review, /log-decision
+
+## 2026-12-12 — Temperature label in search results
+
+- **Did:** Defined what `CitySearch` passes to `SearchResult` for temperature.
+- **Options considered:** Pass `tempC` and units for the row to format, or prepare the temperature label in `CitySearch`. Reading in `docs/TASK.md`, Features 2 and 4.
+- **Decision & justification:** Prepare the label in `CitySearch` and pass it as text. The student wants the row to «просто отображать» and `CitySearch` to handle the transformations.
+- **Concepts explained:** The displayed temperature label and the original Celsius value used for saving have separate roles.
+- **TODO:** Define the row props and render the label and Add City action.
+- **Skills used:** /options, /log-decision
+
+## 2026-12-12 — Temperature colors in search results
+
+- **Did:** Reviewed the result rows in the Figma screenshot.
+- **Options considered:** Use one style for all rows or vary the style with temperature.
+- **Decision & justification:** Use temperature-dependent row styles to follow the prototype. The student wants each row to be styled «в зависимости от температуры».
+- **Concepts explained:** `CitySearch` can derive a style variant from the numeric temperature and pass it to `SearchResult` with the display label.
+- **TODO:** Define the temperature ranges and add the row style variants.
+- **Skills used:** /log-decision
+
+## 2026-12-12 — Separate temperature props
+
+- **Did:** Defined separate props for the displayed number, unit, and background variant.
+- **Options considered:** Pass a formatted label or pass the displayed number and unit separately. Compared the rendering in Figma Make with the row component.
+- **Decision & justification:** Pass the number, unit, and background variant separately. The student chose to display the number and unit separately «как и у них там было» in the prototype.
+- **Concepts explained:** `CitySearch` prepares the display number and chooses the background from the original Celsius value. `SearchResult` displays the values it receives.
+- **TODO:** Wire `CitySearch` to supply these props for each result.
+- **Skills used:** /figma-design-to-code, /log-decision
+
+## 2026-12-12 — Shared display unit
+
+- **Did:** Defined a shared unit type for the search form and result row.
+- **Options considered:** Keep `Unit` in `SearchInput` or export it from `src/types.ts` for both components.
+- **Decision & justification:** Export `Unit` from `src/types.ts` because both `SearchInput` and `SearchResult` use `C` and `F`.
+- **Concepts explained:** `Unit` represents the displayed temperature symbol. `Units` represents the `metric` or `imperial` setting used for saved cities.
+- **TODO:** Decide where the function that selects the background from `tempC` should live.
+- **Skills used:** /options, /log-decision
+
+## 2026-12-12 — Narrow result rows and country
+
+- **Did:** Defined the narrow layout and how the result row receives the country.
+- **Options considered:** Keep three columns or use the two-column layout from Figma. Pass one combined place label or separate city and country props.
+- **Decision & justification:** Use the Figma layout up to `680px` so Add City fits. The student chose to pass the country as «ещё один пропс, типа country name».
+- **Concepts explained:** `grid-column: 1 / -1` lets the button span both columns.
+- **TODO:** Add the media query and render `countryName`.
+- **Skills used:** /composition-review, /log-decision
+
+## 2026-12-12 — Search result tests
+
+The student added three tests covering the displayed location and temperature, the Add City click, and the disabled Added button. All eight project tests passed locally. `SearchResult.tsx` reached 100% coverage, and the project reached 92.85% statement coverage. The narrow layout and country prop are in place.

@@ -55,3 +55,70 @@
 - **Concepts explained:** A link’s name or context communicates its destination. A static label identifies the product.
 - **TODO:** Finish the static page shell and align the starter test with the visible heading.
 - **Skills used:** /options, /log-decision
+
+## 2026-12-11 — Search form and results
+
+- **Did:** Defined what `SearchInput` and `CitySearch` render.
+- **Options considered:** Extract the city field, write the whole form in `CitySearch`, or put the whole form in `SearchInput`. Compared where to place the label, city field, units selector, and submit button. Reading in `docs/TASK.md`, Feature 2, and `docs/hooks.md`, Basic Hooks.
+- **Decision & justification:** `SearchInput` renders the city label and field, units selector, and submit button. «Для меня вот это вот всё — это один единый компонент». `CitySearch` renders `SearchInput` and `SearchResults`.
+- **Concepts explained:** A controlled field displays its value from React state. The form handles submissions from the button or the Enter key.
+- **TODO:** Decide where the form values should live.
+- **Skills used:** /options, /log-decision
+
+## 2026-12-11 — City input state
+
+- **Did:** Chose where the city text lives while the user edits the form.
+- **Options considered:** Keep the draft text in `SearchInput` or lift it to `CitySearch`. Compared which components need the current text before submit. Reading in `docs/hooks.md`, Basic Hooks.
+- **Decision & justification:** Keep the city text in `SearchInput`. The student said the current text «до отправки не нужен больше никому» and explained that `SearchResults` updates after the response arrives.
+- **Concepts explained:** The text currently in the field and the city used for a submitted search can differ.
+- **TODO:** Connect the city field to local `useState`.
+- **Skills used:** /options, /log-decision
+
+## 2026-12-11 — Search form props
+
+- **Did:** Defined what the search form sends on submit and what it receives during a request.
+- **Options considered:** Pass the browser submit event or pass the city text and selected units. Compared what `CitySearch` needs to start a search. Reading in `docs/TASK.md`, Feature 3.
+- **Decision & justification:** `SearchInput` sends the city text and selected units to `CitySearch` when the form is submitted. It receives `loading` from `CitySearch`, as the student explained, «потому что нам нужно кнопку деактивировать».
+- **Concepts explained:** The form submit event and the callback that receives search values serve different roles.
+- **TODO:** Type the form props and connect the submit handler.
+- **Skills used:** /explain, /log-decision
+
+## 2026-12-11 — Search form units
+
+- **Did:** The student typed the form state and callback with `Unit` (`C` or `F`) and added the shared `Units` type in `src/types.ts`.
+- **Options considered:** Keep `C` and `F` in the form and convert on submit, or store `metric` and `imperial` directly in the form. Compared which values `CitySearch` would receive. Reading in `docs/TASK.md`, Features 2 and 4.
+- **Decision & justification:** Pass `C` or `F` from `SearchInput` and convert it in `CitySearch`. The student explained, «вот именно в search input нам нужен просто либо C, либо F».
+- **Concepts explained:** The values submitted by the form can differ from the units used by the request and saved locations.
+- **TODO:** Connect `SearchInput` in `CitySearch` and convert the selected unit before using it for a search.
+- **Skills used:** /review, /log-decision
+
+## 2026-12-12 — Search button shadow
+
+- **Did:** The student kept the Search button border and moved its shadow to hover.
+- **Options considered:** A flat gradient, a soft outer shadow at rest, and a shadow on hover.
+- **Decision & justification:** Keep the border and show the shadow on hover. The student wanted to simplify the appearance, «чтобы она не была такой грязной».
+- **Concepts explained:** The hover rule can add a shadow independently of the base button style.
+- **TODO:** Try a lighter focus border for the form and check it with the keyboard.
+- **Skills used:** /debug-coach, /log-decision
+
+## 2026-12-12 — Shared button focus
+
+- **Did:** Started a global focus rule for buttons.
+- **Options considered:** Use the browser outline, style the search buttons locally, or share one focus rule across buttons.
+- **Decision & justification:** Use a global `button:focus-visible` outline. The student described the browser outline as «синий толстый» and chose a shared rule.
+- **Concepts explained:** `:focus-visible` controls when the ring appears. `outline-offset` adds space between the ring and the button.
+- **TODO:** Check the focus ring by tabbing through the search controls.
+- **Skills used:** /log-decision
+
+## 2026-12-12 — Start testing the search form
+
+- **Did:** Chose when to add the first search tests.
+- **Options considered:** Test the current form or wait for the complete search flow. Compared which behavior is already available and when CI checks coverage. Reading in `docs/README.md`, Testing strategy.
+- **Decision & justification:** Start testing the form now after working through the other form changes. The student said, «давай начнем делать тесты даже сейчас».
+- **Concepts explained:** A form test can observe the values submitted to a callback.
+- **TODO:** Choose the first behavior to check and write the test.
+- **Skills used:** /options, /log-decision
+
+## 2026-12-12 — Search form test results
+
+The student added four `SearchInput` tests covering submission with Search and Enter, blank or whitespace-only input, and the disabled Search button during loading. All five project tests passed locally. Statement coverage reached 92.3%, and all configured coverage thresholds passed.

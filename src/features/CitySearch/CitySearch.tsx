@@ -2,10 +2,21 @@ import { useState, useEffect } from 'react';
 import { SearchInput } from './SearchInput/SearchInput';
 import { SearchResult } from './SearchResult/SearchResult';
 import { getBackgroundTemp } from '../../utils/getBackgroundTemp';
-import type { Unit, GeocodingResponse, WeatherResult, ForecastResponse } from '../../types';
-import styles from './citySearch.module.css';
+import type {
+  Unit,
+  GeocodingResponse,
+  WeatherResult,
+  ForecastResponse,
+  SavedLocation,
+} from '../../types';
+import styles from './CitySearch.module.css';
 
-export function CitySearch() {
+type CitySearchProps = {
+  onAddCity: (location: SavedLocation) => void;
+  savedCityIds?: string[];
+};
+
+export function CitySearch({ onAddCity, savedCityIds = [] }: CitySearchProps) {
   const [weather, setWeather] = useState<{
     city: string;
     unit: Unit;
@@ -53,7 +64,7 @@ export function CitySearch() {
           const weatherURL = new URL('https://api.open-meteo.com/v1/forecast');
           weatherURL.searchParams.set('latitude', String(city.latitude));
           weatherURL.searchParams.set('longitude', String(city.longitude));
-          weatherURL.searchParams.set('current', 'temperature_2m');
+          weatherURL.searchParams.set('current', 'temperature_2m,weather_code');
           weatherURL.searchParams.set(
             'temperature_unit',
             weather.unit === 'F' ? 'fahrenheit' : 'celsius',
@@ -71,6 +82,11 @@ export function CitySearch() {
             cityName: city.name,
             country: city.country ?? 'Unknown country',
             temperature: weatherData.current.temperature_2m,
+            weatherCode: weatherData.current.weather_code,
+            fetchedAt: Date.now(),
+            latitude: city.latitude,
+            longitude: city.longitude,
+            unit: weather.unit,
           };
         });
 
@@ -124,10 +140,28 @@ export function CitySearch() {
                 cityName={result.cityName}
                 countryName={result.country}
                 degree={Math.round(result.temperature)}
-                unit={weather.unit}
-                backgroundTemp={getBackgroundTemp(result.temperature, weather.unit)}
-                handleAddCity={() => {}}
-                isAdded={false}
+                unit={result.unit}
+                backgroundTemp={getBackgroundTemp(result.temperature, result.unit)}
+                handleAddCity={() =>
+                  onAddCity({
+                    country: result.country,
+                    id: String(result.id),
+                    name: result.cityName,
+                    latitude: result.latitude,
+                    longitude: result.longitude,
+                    units: result.unit,
+                    weather: {
+                      tempC:
+                        result.unit === 'F'
+                          ? ((result.temperature - 32) * 5) / 9
+                          : result.temperature,
+                      code: result.weatherCode,
+                      fetchedAt: result.fetchedAt,
+                    },
+                    status: 'success',
+                  })
+                }
+                isAdded={savedCityIds.includes(String(result.id))}
               />
             ))}
         </div>

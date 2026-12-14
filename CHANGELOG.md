@@ -246,3 +246,38 @@ The student added mocked CitySearch tests for successful Fahrenheit results and 
 - **Decision & justification:** Deferred by student — keep the current structure for this search commit and revisit splitting CitySearch after discussing the lint warnings with the mentor.
 - **Concepts explained:** Oxlint reports function length as a warning in the current configuration and exits successfully.
 - **TODO:** Revisit the component split after the mentor discussion. The harness, lint, formatter, production build, and all 11 tests passed. Coverage thresholds passed with 94.44% statement coverage.
+
+## 2026-12-14 — Choose what the saved weather card displays
+
+- **Did:** Sketched a compact saved-city card with example data.
+- **Options considered:** Carry over the prototype's detailed metrics or keep the fields used by the saved-city flow.
+- **Decision & justification:** Keep the city, country, temperature, condition text, update time, Refresh, and Remove. The student preferred the shorter card and chose to omit feels-like temperature, humidity, and wind from the application view.
+- **Concepts explained:** The weather code can supply the condition text, and the saved fetch timestamp can supply the update time.
+- **TODO:** Build the static WeatherCard with those fields before connecting the saved-locations collection.
+- **Skills used:** /visualize
+
+## 2026-12-14 — Pass a background variant to WeatherCard
+
+- **Did:** Added a background variant to the card's display data type.
+- **Options considered:** Calculate the color inside WeatherCard or calculate it when preparing the card data.
+- **Decision & justification:** Pass the ready variant to WeatherCard so the display component can apply it directly. Recalculate the variant when a refresh produces a new temperature.
+- **TODO:** Wire the variant into the search result and card markup, then supply the condition and update labels.
+
+## 2026-12-14 — Keep the search unit on each saved city
+
+- **Did:** Defined the saved-location type and reviewed how search units flow into Open-Meteo requests.
+- **Options considered:** Store `C` or `F` directly, or convert to the `metric` and `imperial` values written in the local task's `SavedLocation` model.
+- **Decision & justification:** For the current implementation, reuse `Unit` in `SavedLocation.units`. The student prefers carrying the same Celsius or Fahrenheit choice through the application and mapping it when building the API request.
+- **TODO:** Confirm the accepted stored-model representation before final submission and use the saved unit when refreshing a city.
+
+> **2026-12-14 — Units clarification:** The student reported that the course confirmed the saved-location model can use `C | F`. The project will keep the selected unit on each saved city and map it to the Open-Meteo parameter when making a request.
+
+## 2026-12-14 — Use useState for saved cities
+
+- **Did:** Connected the Add City button to a typed callback that sends a saved-location record to App.
+- **Options considered:** Use `useState` with functional updates or `useReducer` with actions. Compared how each handles adding a city and updating one card by ID. Reading in `docs/hooks.md`, Basic and Advanced Hooks.
+- **Decision & justification:** Use `useState` for the saved-cities array. The student chose it because it felt simpler to start with.
+- **Concepts explained:** App can own the collection shared by the search and the saved cards. A functional update reads the latest array when a city is added.
+- **TODO:** Connect the callback to the state, show the saved count, and render the saved records as cards.
+
+> **2026-12-14 — State ownership:** The student chose to keep the saved-city state in App, the current common parent of CitySearch and the saved-city section.

@@ -9,6 +9,7 @@
 
 import { Header } from './components/Header/Header';
 import { Footer } from './components/Footer/Footer';
+import { CitySearch } from './features/citySearch/citySearch';
 import styles from './App.module.css';
 
 export function App() {
@@ -23,6 +24,7 @@ export function App() {
             <em>feels.</em>
           </h1>
           <p className={styles.searchIntro}>Find your city. Feel the temperature in color.</p>
+          <CitySearch />
         </section>
       </main>
       <Footer />

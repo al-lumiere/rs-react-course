@@ -180,3 +180,69 @@ The student added four `SearchInput` tests covering submission with Search and E
 ## 2026-12-12 — Search result tests
 
 The student added three tests covering the displayed location and temperature, the Add City click, and the disabled Added button. All eight project tests passed locally. `SearchResult.tsx` reached 100% coverage, and the project reached 92.85% statement coverage. The narrow layout and country prop are in place.
+
+## 2026-12-14 — Cancel an outdated city search
+
+- **Did:** Agreed on how to handle an in-flight city search when a new search is submitted.
+- **Options considered:** Abort the previous fetch in effect cleanup or let it finish and ignore its result using a local flag or a request ID. Reading in `docs/hooks.md`, Basic Hooks (`useEffect`).
+- **Decision & justification:** Try aborting the previous fetch. The student said «мне не хочется загружать, собственно, нашу сеть запросов» when users change their search quickly or the server responds slowly.
+- **Concepts explained:** A request ID guards UI updates. `AbortController` cancels the browser fetch through its signal, and the server may have already started processing the request.
+- **TODO:** Connect the search effect, pass its signal to the fetch, and handle cancellation separately from a search error.
+
+## 2026-12-14 — Open-Meteo request flow
+
+- **Did:** Reviewed the submitted search state and the parameters for the Geocoding and Weather APIs.
+- **Concepts explained:** `useEffect` reacts to a submitted search, and `fetch` sends the URL. Geocoding turns a city name into matching locations with coordinates. The weather endpoint takes coordinates and can return the current temperature.
+- **TODO:** Connect the city-name lookup first and inspect the returned locations before adding the weather request.
+- **Skills used:** /explain
+
+## 2026-12-14 — Start the search with a city name
+
+- **Did:** The student started building the lookup URL in `CitySearch` with `new URL` and `searchParams`.
+- **Options considered:** Reviewed the inputs to the name-based Geocoding API and the coordinate-based Weather API in the Open-Meteo documentation.
+- **Decision & justification:** Start with a city-name lookup («решила искать всё-таки по названию»), using the city name already submitted by the form.
+- **Concepts explained:** Constructing a URL prepares a request. The async function sends it when the effect calls the function.
+- **TODO:** Use the Geocoding API endpoint and send the lookup. Inspect its response before requesting weather.
+
+## 2026-12-14 — Debug the first search submission
+
+- **Did:** Traced why no geocoding request appeared. `CitySearch` starts with `loading` set to `true`, so `SearchInput` disables its submit button before the first search.
+- **Concepts explained:** Loading begins when a search starts and ends when its request settles. An empty `finally` leaves the button disabled after the first request.
+- **TODO:** Update the loading lifecycle and check that a city search sends `/v1/search` and that the button becomes available again after the response.
+- **Skills used:** /debug-coach
+
+## 2026-12-14 — Limit the city search to five results
+
+- **Did:** Confirmed that the first geocoding request succeeded. The student saw ten matches for Berlin in the network response.
+- **Options considered:** Show up to five or ten matches immediately, or show five with an option to request more. Compared list length, the number of locations that need weather data, and the option to refine a city name by country or region. Reading in the Open-Meteo Geocoding API docs, API Parameters.
+- **Decision & justification:** Show up to five results («давай показывать до 5»). The choice is recorded. The student has yet to give a separate reason for the limit.
+- **Concepts explained:** `count` sets the maximum number of matches. Country or region filters are applied before that limit. Selecting `results[0]` keeps only the first match.
+- **TODO:** Set the geocoding limit to five and keep the results array for the rows in `CitySearch`.
+- **Skills used:** /options
+
+## 2026-12-14 — Define city search data types
+
+- **Did:** The student connected the forecast results array to state and rendered one keyed `SearchResult` per record. The JSX syntax error is resolved.
+- **Options considered:** Reuse `src/types.ts` for the search data types, or declare those types next to the fetching code in `CitySearch`.
+- **Decision & justification:** Put the search data types in `src/types.ts`, continuing the shared type module the student already uses for `Unit` and `Units`.
+- **Concepts explained:** Geocoding and forecast responses have their own shapes. The search state stores the row data assembled from both responses.
+- **TODO:** Declare and import the types, annotate the parsed responses, and connect the existing error state to the UI.
+
+## 2026-12-14 — Review the city search before testing
+
+- **Did:** Reviewed the city search, status messages, result rows, and spinner after the student connected them. TypeScript and the production build passed. All eight existing tests passed individually. The empty CitySearch suite blocked the full test and coverage runs and caused a lint error. Oxfmt reported five files to format.
+- **Concepts explained:** A mocked search test can verify loading, the rows returned for multiple places, Fahrenheit labels, and separate empty and error states. A cleanup signal also needs to guard state updates after pending work completes.
+- **TODO:** Add the CitySearch tests, finish the abort guards, apply formatting, and rerun lint, format, tests, and coverage before pushing the search changes. Saved-city behavior is a later feature.
+- **Skills used:** /review
+
+## 2026-12-14 — City search integration tests pass
+
+The student added mocked CitySearch tests for successful Fahrenheit results and loading, an empty geocoding response, and a forecast failure. All 11 project tests passed. Coverage reached 94.44% statements, 84% branches, 88.88% functions, and 96.92% lines. Oxlint passed with length warnings in the CitySearch implementation. The formatter still flagged the test file.
+
+## 2026-12-14 — Defer splitting CitySearch
+
+- **Did:** Tried extracting the geocoding request into a separate module, then restored the working CitySearch structure after the function-length warnings remained.
+- **Options considered:** Continue extracting request or presentation logic now, or ship the tested search and discuss the component structure with the mentor.
+- **Decision & justification:** Deferred by student — keep the current structure for this search commit and revisit splitting CitySearch after discussing the lint warnings with the mentor.
+- **Concepts explained:** Oxlint reports function length as a warning in the current configuration and exits successfully.
+- **TODO:** Revisit the component split after the mentor discussion. The harness, lint, formatter, production build, and all 11 tests passed. Coverage thresholds passed with 94.44% statement coverage.

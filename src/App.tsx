@@ -7,16 +7,25 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
 import { Header } from './components/Header/Header';
 import { Footer } from './components/Footer/Footer';
 import { CitySearch } from './features/CitySearch/CitySearch';
 import { SavedLocations } from './features/SavedLocations/SavedLocations';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import type { SavedLocation, RefreshResult } from './types';
 import styles from './App.module.css';
 
+function prepareSavedLocations(locations: SavedLocation[]): SavedLocation[] {
+  return locations.map((city) => (city.status === 'loading' ? { ...city, status: 'idle' } : city));
+}
+
 export function App() {
-  const [savedLocations, setSavedLocations] = useState<SavedLocation[]>([]);
+  const [savedLocations, setSavedLocations] = useLocalStorage<SavedLocation[]>(
+    'saved-locations',
+    [],
+    prepareSavedLocations,
+  );
 
   function handleAddCity(location: SavedLocation) {
     setSavedLocations((previous) => {
@@ -40,13 +49,16 @@ export function App() {
     );
   }
 
-  const handleRefreshResult = useCallback((id: string, result: RefreshResult) => {
-    setSavedLocations((previous) =>
-      previous.map<SavedLocation>((city) =>
-        city.id === id && city.status === 'loading' ? { ...city, ...result } : city,
-      ),
-    );
-  }, []);
+  const handleRefreshResult = useCallback(
+    (id: string, result: RefreshResult) => {
+      setSavedLocations((previous) =>
+        previous.map<SavedLocation>((city) =>
+          city.id === id && city.status === 'loading' ? { ...city, ...result } : city,
+        ),
+      );
+    },
+    [setSavedLocations],
+  );
 
   return (
     <div className={styles.app}>

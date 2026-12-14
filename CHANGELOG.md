@@ -11,6 +11,13 @@
 - **TODO:** Render the result area in React.
 - **Skills used:** /options, /log-decision
 
+## 2026-12-14 — Verify saved-city persistence
+
+- **Did:** Connected `useLocalStorage` to App and manually checked that a reload during Refresh restores the cached card. Added hook tests for the initial value, reading a saved list, and writing an update.
+- **Verification:** All 15 tests passed with 89.72% statement coverage. TypeScript passed, and Oxlint passed with warnings. The formatter flagged App, the hook, and its test file.
+- **TODO:** Format the changed files and proceed to the Error Boundary.
+- **Skills used:** /test-ideas, /review
+
 ## 2026-12-11 — Search component boundary
 
 - **Did:** Defined the structure of the first static screen after the global-styles commit.
@@ -310,3 +317,12 @@ The student connected Remove, replaced the weather condition and update-time pla
 ## 2026-12-14 — Verify Refresh for a saved city
 
 The student connected the card effect to the saved forecast request and updated the matching record in App on success or error. The integration test now refreshes London, checks the new condition label, and verifies that there were three mocked API calls in total. All 12 tests passed. Coverage passed with 89.31% statements and 93.96% lines. TypeScript and formatting passed, and Oxlint exited successfully with warnings.
+
+## 2026-12-14 — Save a restorable location state
+
+- **Did:** Traced how a saved `loading` status would trigger a refresh after reload.
+- **Options considered:** Reset `loading` when writing to storage or when restoring from it. Compared what DevTools would show and where a test would assert the reset. Reading in `docs/hooks.md`, Custom Hooks.
+- **Decision & justification:** Reset `loading` to `idle` in the copy written to storage. The student tentatively chose «готовое состояние для следующего запуска».
+- **Concepts explained:** React keeps the status of the active request. The saved copy can retain the last fetched weather with an idle status.
+- **TODO:** Read the initial value in `useLocalStorage`, add persistence, and verify reload during a refresh.
+- **Skills used:** /options, /log-decision

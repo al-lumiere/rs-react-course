@@ -54,3 +54,7 @@ export type SavedLocation = {
   status: Status;
   error?: string;
 };
+
+export type RefreshResult =
+  | { status: 'success'; weather: NonNullable<SavedLocation['weather']> }
+  | { status: 'error'; error: string };

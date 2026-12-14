@@ -1,14 +1,20 @@
-import type { SavedLocation, WeatherCardData } from '../../types';
-import { WeatherCardView } from './WeatherCard/WeatherCard';
-import { getBackgroundTemp } from '../../utils/getBackgroundTemp';
+import type { SavedLocation, RefreshResult } from '../../types';
+import { WeatherCard } from './WeatherCard/WeatherCard';
 import styles from './SavedLocations.module.css';
 
 type SavedLocationsProps = {
   savedLocations: SavedLocation[];
   onRemove: (id: string) => void;
+  onRefresh: (id: string) => void;
+  onRefreshResult: (id: string, result: RefreshResult) => void;
 };
 
-export function SavedLocations({ savedLocations, onRemove }: SavedLocationsProps) {
+export function SavedLocations({
+  savedLocations,
+  onRemove,
+  onRefresh,
+  onRefreshResult,
+}: SavedLocationsProps) {
   return (
     <section className={styles.citiesSection} aria-labelledby="cities-title">
       <div className={styles.sectionHeading}>
@@ -19,34 +25,15 @@ export function SavedLocations({ savedLocations, onRemove }: SavedLocationsProps
         <p>{savedLocations.length} places</p>
       </div>
       <div className={styles.citiesGrid}>
-        {savedLocations.map((location) => {
-          const cached = location.weather;
-          if (!cached) return null;
-
-          const unit = location.units;
-          const temperature = unit === 'F' ? (cached.tempC * 9) / 5 + 32 : cached.tempC;
-
-          const cardWeather: WeatherCardData = {
-            id: location.id,
-            city: location.name,
-            country: location.country,
-            temperature,
-            unit,
-            weatherCode: cached.code,
-            updatedAt: cached.fetchedAt,
-            backgroundTemp: getBackgroundTemp(cached.tempC, 'C'),
-          };
-
-          return (
-            <WeatherCardView
-              key={location.id}
-              weather={cardWeather}
-              refreshing={false}
-              onRefresh={() => {}}
-              onRemove={onRemove}
-            />
-          );
-        })}
+        {savedLocations.map((location) => (
+          <WeatherCard
+            key={location.id}
+            location={location}
+            onRefresh={onRefresh}
+            onRemove={onRemove}
+            onRefreshResult={onRefreshResult}
+          />
+        ))}
       </div>
     </section>
   );

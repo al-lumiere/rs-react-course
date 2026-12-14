@@ -7,12 +7,12 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { Header } from './components/Header/Header';
 import { Footer } from './components/Footer/Footer';
 import { CitySearch } from './features/CitySearch/CitySearch';
 import { SavedLocations } from './features/SavedLocations/SavedLocations';
-import type { SavedLocation } from './types';
+import type { SavedLocation, RefreshResult } from './types';
 import styles from './App.module.css';
 
 export function App() {
@@ -32,6 +32,22 @@ export function App() {
     setSavedLocations((previous) => previous.filter((city) => city.id !== id));
   }
 
+  function handleRefreshCity(id: string) {
+    setSavedLocations((previous) =>
+      previous.map<SavedLocation>((city) =>
+        city.id === id ? { ...city, status: 'loading', error: undefined } : city,
+      ),
+    );
+  }
+
+  const handleRefreshResult = useCallback((id: string, result: RefreshResult) => {
+    setSavedLocations((previous) =>
+      previous.map<SavedLocation>((city) =>
+        city.id === id && city.status === 'loading' ? { ...city, ...result } : city,
+      ),
+    );
+  }, []);
+
   return (
     <div className={styles.app}>
       <Header />
@@ -48,7 +64,12 @@ export function App() {
             savedCityIds={savedLocations.map((city) => city.id)}
           />
         </section>
-        <SavedLocations savedLocations={savedLocations} onRemove={handleRemoveCity} />
+        <SavedLocations
+          savedLocations={savedLocations}
+          onRemove={handleRemoveCity}
+          onRefresh={handleRefreshCity}
+          onRefreshResult={handleRefreshResult}
+        />
       </main>
       <Footer />
     </div>

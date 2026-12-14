@@ -1,23 +1,70 @@
-import type { WeatherCardData } from '../../../types';
+import { useEffect } from 'react';
+import { fetchSavedWeather } from '../fetchSavedWeather';
+import { getBackgroundTemp } from '../../../utils/getBackgroundTemp';
+import type { RefreshResult, SavedLocation, WeatherCardData } from '../../../types';
 import styles from './WeatherCard.module.css';
 import reloadIcon from '../../../assets/reload.svg';
 import removeIcon from '../../../assets/remove.svg';
 import { getWeatherLabel } from '../../../utils/getWeatherLabel';
 
-export function WeatherCardView({
-  weather,
-  refreshing,
-  refreshError,
+type SavedLocationCardProps = {
+  location: SavedLocation;
+  onRefresh: (id: string) => void;
+  onRemove: (id: string) => void;
+  onRefreshResult: (id: string, result: RefreshResult) => void;
+};
+
+export function WeatherCard({
+  location,
   onRefresh,
   onRemove,
-}: {
-  weather: WeatherCardData;
-  refreshing: boolean;
-  refreshError?: string;
-  onRefresh: (weather: WeatherCardData) => void;
-  onRemove: (id: string) => void;
-}) {
-  const unit = weather.unit;
+  onRefreshResult,
+}: SavedLocationCardProps) {
+  useEffect(() => {
+    if (location.status !== 'loading') return;
+
+    const controller = new AbortController();
+
+    async function refreshWeather() {
+      try {
+        const weather = await fetchSavedWeather(location, controller.signal);
+
+        if (!controller.signal.aborted) {
+          onRefreshResult(location.id, { status: 'success', weather });
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          onRefreshResult(location.id, {
+            status: 'error',
+            error: 'Couldn’t refresh the weather. Please try again.',
+          });
+        }
+      }
+    }
+
+    void refreshWeather();
+    return () => controller.abort();
+  }, [location, onRefreshResult]);
+
+  const cached = location.weather;
+  if (!cached) return null;
+
+  const unit = location.units;
+  const temperature = unit === 'F' ? (cached.tempC * 9) / 5 + 32 : cached.tempC;
+
+  const weather: WeatherCardData = {
+    id: location.id,
+    city: location.name,
+    country: location.country,
+    temperature,
+    unit,
+    weatherCode: cached.code,
+    updatedAt: cached.fetchedAt,
+    backgroundTemp: getBackgroundTemp(cached.tempC, 'C'),
+  };
+
+  const refreshing = location.status === 'loading';
+  const refreshError = location.error;
   const updatedTime = new Date(weather.updatedAt).toLocaleTimeString('en-GB', {
     hour: '2-digit',
     minute: '2-digit',
@@ -34,7 +81,7 @@ export function WeatherCardView({
         <div className={styles.cardControls}>
           <button
             className={`${styles.refreshButton} ${refreshing ? styles.isRefreshing : ''}`}
-            onClick={() => onRefresh(weather)}
+            onClick={() => onRefresh(location.id)}
             disabled={refreshing}
             aria-label={`Refresh ${weather.city}`}
           >

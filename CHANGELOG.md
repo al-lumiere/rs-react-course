@@ -292,3 +292,21 @@ The student added mocked CitySearch tests for successful Fahrenheit results and 
 ## 2026-12-14 — Verify the saved-cities view
 
 The student connected Remove, replaced the weather condition and update-time placeholders with data from each saved record, moved the saved-cities section into SavedLocations, and aligned the footer with the bottom of the viewport on short pages. Removal was checked manually. All 12 tests passed, with 87.87% statement coverage and 93.10% line coverage. The production build and formatting check passed. Oxlint exited successfully with warnings.
+
+> **2026-12-14 — Delivery scope:** After the mentor discussion, the student chose to defer the larger refactor and finish the remaining assignment features and submission first.
+
+## 2026-12-14 — Scope Refresh to one saved city
+
+- **Did:** Connected Refresh to a per-city loading status and extracted SavedLocationCard from the list mapping.
+- **Decision & justification:** Use one effect per saved card and keep the saved cities in App. This gives each request its own lifetime when a card is removed. Reuse the AbortController approach already used for city search.
+- **TODO:** Connect the forecast helper to the card effect, report success or error to App, and cover the refresh lifecycle with a mocked test.
+
+## 2026-12-14 — Keep Refresh and card rendering together
+
+- **Options considered:** Keep SavedLocationCard as a separate request component or move its effect and data preparation into WeatherCardView.
+- **Decision & justification:** Merge the two card components. The student found it clearer to follow the refresh request and the card rendering in one file.
+- **TODO:** Move the existing effect and data mapping, connect the list to WeatherCardView, and recheck Refresh and Remove.
+
+## 2026-12-14 — Verify Refresh for a saved city
+
+The student connected the card effect to the saved forecast request and updated the matching record in App on success or error. The integration test now refreshes London, checks the new condition label, and verifies that there were three mocked API calls in total. All 12 tests passed. Coverage passed with 89.31% statements and 93.96% lines. TypeScript and formatting passed, and Oxlint exited successfully with warnings.

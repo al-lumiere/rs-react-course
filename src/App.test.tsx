@@ -19,14 +19,14 @@ describe('App', () => {
     vi.unstubAllGlobals();
   });
 
-  it('renders the starting heading and empty cities counter', () => {
+  it('Показывает главный заголовок и счётчик пустого списка', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: /see how it\s*feels\./iu })).toBeInTheDocument();
     expect(screen.getByText('0 places')).toBeInTheDocument();
   });
 
-  it('searches for a city and adds it to saved places', async () => {
+  it('Находит город, добавляет его в сохранённые и обновляет погоду в карточке', async () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(
@@ -49,7 +49,8 @@ describe('App', () => {
             weather_code: 0,
           },
         }),
-      );
+      )
+      .mockResolvedValueOnce(mockJson({ current: { temperature_2m: 14, weather_code: 3 } }));
 
     vi.stubGlobal('fetch', fetchMock);
 
@@ -59,8 +60,11 @@ describe('App', () => {
     await user.type(screen.getByRole('textbox'), 'London');
     await user.click(screen.getByRole('button', { name: 'Search' }));
     await user.click(await screen.findByRole('button', { name: 'Add City' }));
+    await user.click(screen.getByRole('button', { name: 'Refresh London' }));
 
     expect(screen.getByText('1 places')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'London' })).toBeInTheDocument();
+    expect(await screen.findByText('Overcast')).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 });

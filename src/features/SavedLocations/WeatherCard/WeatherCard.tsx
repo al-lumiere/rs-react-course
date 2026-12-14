@@ -2,6 +2,7 @@ import type { WeatherCardData } from '../../../types';
 import styles from './WeatherCard.module.css';
 import reloadIcon from '../../../assets/reload.svg';
 import removeIcon from '../../../assets/remove.svg';
+import { getWeatherLabel } from '../../../utils/getWeatherLabel';
 
 export function WeatherCardView({
   weather,
@@ -17,6 +18,10 @@ export function WeatherCardView({
   onRemove: (id: string) => void;
 }) {
   const unit = weather.unit;
+  const updatedTime = new Date(weather.updatedAt).toLocaleTimeString('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 
   return (
     <article className={`${styles.weatherCard} ${styles[weather.backgroundTemp]}`}>
@@ -64,8 +69,8 @@ export function WeatherCardView({
 
       <div className={styles.conditionRow}>
         <div>
-          <p>{'Clear sky'}</p>
-          <span className={styles.updatedTime}>{'Updated 10:08'}</span>
+          <p>{getWeatherLabel(weather.weatherCode)}</p>
+          <span className={styles.updatedTime}>Updated {updatedTime}</span>
         </div>
       </div>
     </article>

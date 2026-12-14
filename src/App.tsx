@@ -11,9 +11,8 @@ import { useState } from 'react';
 import { Header } from './components/Header/Header';
 import { Footer } from './components/Footer/Footer';
 import { CitySearch } from './features/CitySearch/CitySearch';
-import { WeatherCardView } from './features/SavedLocations/WeatherCard/WeatherCard';
-import type { SavedLocation, WeatherCardData } from './types';
-import { getBackgroundTemp } from './utils/getBackgroundTemp';
+import { SavedLocations } from './features/SavedLocations/SavedLocations';
+import type { SavedLocation } from './types';
 import styles from './App.module.css';
 
 export function App() {
@@ -27,6 +26,10 @@ export function App() {
 
       return [...previous, location];
     });
+  }
+
+  function handleRemoveCity(id: string) {
+    setSavedLocations((previous) => previous.filter((city) => city.id !== id));
   }
 
   return (
@@ -45,45 +48,7 @@ export function App() {
             savedCityIds={savedLocations.map((city) => city.id)}
           />
         </section>
-        <section className={styles.citiesSection} aria-labelledby="cities-title">
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.eyebrow}>Around the world</p>
-              <h2 id="cities-title">Your cities</h2>
-            </div>
-            <p>{savedLocations.length} places</p>
-          </div>
-          <div className={styles.citiesGrid}>
-            {savedLocations.map((location) => {
-              const cached = location.weather;
-              if (!cached) return null;
-
-              const unit = location.units;
-              const temperature = unit === 'F' ? (cached.tempC * 9) / 5 + 32 : cached.tempC;
-
-              const cardWeather: WeatherCardData = {
-                id: location.id,
-                city: location.name,
-                country: location.country,
-                temperature,
-                unit,
-                weatherCode: cached.code,
-                updatedAt: cached.fetchedAt,
-                backgroundTemp: getBackgroundTemp(cached.tempC, 'C'),
-              };
-
-              return (
-                <WeatherCardView
-                  key={location.id}
-                  weather={cardWeather}
-                  refreshing={false}
-                  onRefresh={() => {}}
-                  onRemove={() => {}}
-                />
-              );
-            })}
-          </div>
-        </section>
+        <SavedLocations savedLocations={savedLocations} onRemove={handleRemoveCity} />
       </main>
       <Footer />
     </div>

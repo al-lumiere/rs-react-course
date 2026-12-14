@@ -281,3 +281,14 @@ The student added mocked CitySearch tests for successful Fahrenheit results and 
 - **TODO:** Connect the callback to the state, show the saved count, and render the saved records as cards.
 
 > **2026-12-14 — State ownership:** The student chose to keep the saved-city state in App, the current common parent of CitySearch and the saved-city section.
+
+## 2026-12-14 — Extract the saved-cities view
+
+- **Did:** Identified the existing Your cities section, including its count, card mapping, and styles.
+- **Options considered:** Keep the list markup in App or move it into a SavedLocations component alongside WeatherCard.
+- **Decision & justification:** Move the saved-cities display into SavedLocations as a small refactor. Keep the shared array in App so search and the list use the same saved-city state.
+- **TODO:** Move the section and its CSS, connect the props, and check that adding and removing a city still works.
+
+## 2026-12-14 — Verify the saved-cities view
+
+The student connected Remove, replaced the weather condition and update-time placeholders with data from each saved record, moved the saved-cities section into SavedLocations, and aligned the footer with the bottom of the viewport on short pages. Removal was checked manually. All 12 tests passed, with 87.87% statement coverage and 93.10% line coverage. The production build and formatting check passed. Oxlint exited successfully with warnings.

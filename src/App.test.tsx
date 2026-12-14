@@ -67,4 +67,18 @@ describe('App', () => {
     expect(await screen.findByText('Overcast')).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
+
+  it('Сохраняет введённый город и восстанавливает список после ошибки', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByRole('textbox'), 'London');
+    await user.click(screen.getByRole('button', { name: 'Test error' }));
+
+    expect(screen.getByText('Something went wrong.')).toBeInTheDocument();
+
+    expect(screen.getByRole('textbox', { name: 'Search a city' })).toHaveValue('London');
+    await user.click(screen.getByRole('button', { name: 'Reset demo' }));
+    expect(screen.getByRole('heading', { name: 'Your cities' })).toBeInTheDocument();
+  });
 });

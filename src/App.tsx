@@ -13,6 +13,8 @@ import { Footer } from './components/Footer/Footer';
 import { CitySearch } from './features/CitySearch/CitySearch';
 import { SavedLocations } from './features/SavedLocations/SavedLocations';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { ErrorBoundary } from './components/ErrorBoundary/ErrorBoundary';
+import { ErrorBoundaryDemo } from './components/ErrorBoundary/ErrorBoundaryDemo';
 import type { SavedLocation, RefreshResult } from './types';
 import styles from './App.module.css';
 
@@ -76,12 +78,15 @@ export function App() {
             savedCityIds={savedLocations.map((city) => city.id)}
           />
         </section>
-        <SavedLocations
-          savedLocations={savedLocations}
-          onRemove={handleRemoveCity}
-          onRefresh={handleRefreshCity}
-          onRefreshResult={handleRefreshResult}
-        />
+        <ErrorBoundary>
+          <SavedLocations
+            savedLocations={savedLocations}
+            onRemove={handleRemoveCity}
+            onRefresh={handleRefreshCity}
+            onRefreshResult={handleRefreshResult}
+          />
+          <ErrorBoundaryDemo />
+        </ErrorBoundary>
       </main>
       <Footer />
     </div>

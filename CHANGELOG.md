@@ -326,3 +326,21 @@ The student connected the card effect to the saved forecast request and updated 
 - **Concepts explained:** React keeps the status of the active request. The saved copy can retain the last fetched weather with an idle status.
 - **TODO:** Read the initial value in `useLocalStorage`, add persistence, and verify reload during a refresh.
 - **Skills used:** /options, /log-decision
+
+## 2026-12-14 — Scope the Error Boundary
+
+- **Did:** Checked how the Error Boundary demo behaves in Figma Make.
+- **Options considered:** Wrap the entire App or wrap the contents of `main`. Compared which parts of the page stay visible after an error. Reading in `docs/README.md`, Error Boundary.
+- **Decision & justification:** The student tentatively chose to wrap `main` so the header and footer stay visible.
+- **Concepts explained:** The fallback replaces the content inside the boundary. The demo button can sit at the bottom of that content.
+- **TODO:** Add the boundary, a render-error trigger, and a fallback with recovery.
+- **Skills used:** /options, /log-decision
+
+## 2026-12-14 — Keep search available during a card error
+
+- **Did:** Narrowed the Error Boundary to `SavedLocations` and `ErrorBoundaryDemo`.
+- **Options considered:** Wrap the demo alone or wrap saved cards and the demo. Compared which parts of the page remain visible when the boundary shows its fallback.
+- **Decision & justification:** Wrap saved cards and the demo. The student chose this scope because «Поиск пусть остаётся».
+- **Verification:** All 15 existing tests, formatting, and the production build passed. Statement coverage is 86.70%. Oxlint passed with warnings.
+- **TODO:** Test the fallback, preservation of the search input, and recovery.
+- **Skills used:** /options, /review, /log-decision

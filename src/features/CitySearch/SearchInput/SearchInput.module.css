@@ -1,0 +1,108 @@
+.search {
+  display: flex;
+  align-items: center;
+  width: min(100%, 650px);
+  margin: 0 auto;
+  padding: 7px 7px 7px 22px;
+  border: 1px solid rgb(23 23 22 / 14%);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 64%);
+  box-shadow: 0 10px 32px rgb(67 51 50 / 7%);
+  backdrop-filter: blur(18px);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.search:focus-within {
+  border-color: rgb(23 23 22 / 25%);
+  box-shadow: 0 12px 38px rgb(67 51 50 / 9%);
+}
+
+.searchIcon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.search input {
+  min-width: 0;
+  flex: 1;
+  padding: 13px 14px;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  font-family: var(--font-body);
+  font-variation-settings: 'opsz' 14;
+}
+
+.search input::placeholder {
+  color: #93918b;
+}
+
+.search > button[type='submit'] {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 76%);
+  border-radius: var(--radius-pill);
+  background:
+    url('../../../assets/noiseTwo.png'),
+    linear-gradient(110deg, #6d8be8 0%, #a68be8 52%, #e896c3 100%);
+  background-size:
+    90px 90px,
+    100% 100%;
+  padding: 14px 22px;
+  color: #171716;
+  font-size: 13px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.search > button[type='submit']:hover {
+  box-shadow: 0 10px 24px rgb(89 101 200 / 27%);
+}
+
+.search > button[type='submit']:disabled {
+  transform: none;
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.unitSelector {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  margin-right: 6px;
+  padding: 3px;
+  border: 1px solid rgb(23 23 22 / 10%);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 38%);
+}
+
+.unitSelector button {
+  min-width: 32px;
+  padding: 7px 6px;
+  border-radius: var(--radius-pill);
+  color: #696761;
+  font-size: 11px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.unitSelector button.active {
+  background: rgb(255 255 255 / 84%);
+  box-shadow: 0 2px 7px rgb(43 41 38 / 10%);
+  color: #171716;
+}

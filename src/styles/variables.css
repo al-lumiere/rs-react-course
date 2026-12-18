@@ -20,4 +20,7 @@
   --color-avatar-morty: #7d6534;
   --color-avatar-summer: #95546b;
   --color-avatar-beth: #6b56a1;
+  --page-gutter: 64px;
+  --font-regular: 'Inter:Regular', Inter, system-ui, sans-serif;
+  --font-semibold: 'Inter:Semi Bold', Inter, system-ui, sans-serif;
 }

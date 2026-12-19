@@ -60,5 +60,5 @@ textarea {
 
 a {
   color: var(--color-accent-secondary);
-  text-decoration: underline;
+  text-decoration: none;
 }

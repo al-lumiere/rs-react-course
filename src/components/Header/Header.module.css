@@ -20,19 +20,19 @@
   gap: 12px;
 }
 
-.siteNav span {
+.siteNav a {
   padding: 8px 14px;
   border-radius: 6px;
   color: var(--color-text-secondary);
   font-size: 15px;
   line-height: 22px;
+  font-family: var(--font-semibold);
+  font-weight: 600;
 }
 
 .siteNav [aria-current='page'] {
   background: var(--color-bg-selected);
   color: var(--color-accent-primary);
-  font-family: var(--font-semibold);
-  font-weight: 600;
 }
 
 @media (max-width: 520px) {

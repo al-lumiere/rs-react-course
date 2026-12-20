@@ -54,3 +54,21 @@
 - **Concepts explained:** Vitest/RTL test placement, separate Playwright E2E tests, the TanStack route-file ignore prefix, testing navigation with memory history and `RouterProvider`, and awaiting `findByRole`.
 - **TODO:** Decide the remaining unit test scenarios and E2E scope.
 - **Skills used:** /log-decision.
+
+## 2026-12-19 — Root URL behavior
+
+- **Did:** Discussed the behavior of `/` after setting up the catalog and About routes. The student added an index route with a `beforeLoad` redirect; the generated route tree was refreshed and TypeScript passed. The student confirmed the redirect works in the browser.
+- **Options considered:** Redirect `/` to `/characters`, or render a separate home page. Considered the existing Figma screens, intended landing experience, and recognizable route names. Reading: TanStack Router's File-Based Routing and redirect API documentation.
+- **Decision & justification:** Redirect `/` to `/characters`. Студентка «не видит никакого контента для отдельной страницы»; каталог и About уже имеют свои собственные маршруты.
+- **Concepts explained:** The distinction between the root layout and index route, plus route-level redirects before rendering.
+- **TODO:** Add automated coverage for the redirect and connect the 404 page.
+- **Skills used:** /options, /log-decision.
+
+## 2026-12-19 — Not found handling
+
+- **Did:** Discussed how TanStack Router handles unknown paths and how the handler relates to nested layouts. The student created and styled `NotFoundPage`, connected it to the router-wide default handler, added the catalog return link, and confirmed the behavior in the browser.
+- **Options considered:** A root-route `notFoundComponent` or a router-wide `defaultNotFoundComponent`. Considered route-specific error screens, shared fallback behavior, and the closest matching layout. Reading: TanStack Router's Not Found Errors guide.
+- **Decision & justification:** `defaultNotFoundComponent`. Студентка объяснила: «у меня одна общая страница ошибки» и она не видит смысла подключать несколько обработчиков.
+- **Concepts explained:** Route-specific handlers, the router-wide default handler, fuzzy not-found matching, and semantic page structure within the shared layout.
+- **TODO:** Add automated coverage for unknown URLs and the return link.
+- **Skills used:** /explain, /options, /log-decision.

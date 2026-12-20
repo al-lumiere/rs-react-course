@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { fetchCharacters } from '../api/characters';
+import { CharacterList } from '../components/CharacterList/CharacterList';
 import { z } from 'zod';
+import styles from '../styles/characters.module.css';
 
 const searchSchema = z.object({
   page: z.number().int().positive().default(1),
@@ -21,18 +23,16 @@ export const Route = createFileRoute('/characters')({
 });
 
 function Index() {
-  const { page, name } = Route.useSearch();
   const loaderData = Route.useLoaderData();
 
   return (
-    <div className="p-2">
-      <h3>Каталог персонажей</h3>
-      <p>
-        {' '}
-        Page {page}, name: {name}
-      </p>
-      <p>Имя нового персонажа {loaderData.results[0]?.name}</p>
-      <p>Имя нового персонажа {loaderData.info.pages}</p>
+    <div className={styles.catalog}>
+      <h1>Каталог персонажей</h1>
+      <div className={styles.catalogLayout}>
+        <div className={styles.catalogResults}>
+          <CharacterList characters={loaderData.results} />
+        </div>
+      </div>
     </div>
   );
 }

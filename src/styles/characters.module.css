@@ -1,0 +1,30 @@
+.catalog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.catalogLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.catalogLayoutWithDetails {
+  grid-template-columns: minmax(0, 1fr) 322px;
+}
+
+.catalogResults {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 16px;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .catalogLayoutWithDetails {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

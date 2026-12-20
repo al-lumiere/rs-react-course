@@ -84,9 +84,25 @@
 
 ## 2026-12-20 — Catalog data loading
 
-- **Did:** Compared TanStack Router route loaders with fetching in a component using `useEffect`. The student defined the API character and paginated response types and wrote `fetchCharacters` with typed return data, URL search parameters, and an HTTP status check that propagates errors. TypeScript and Oxlint passed.
+- **Did:** Compared TanStack Router route loaders with fetching in a component using `useEffect`. The student defined the API character and paginated response types, wrote `fetchCharacters` with typed return data, URL search parameters, and an HTTP status check, connected it through `loaderDeps` and `loader`, and read the response with `Route.useLoaderData`. She mocked the API function in the routing test, confirmed the test passed, and pushed the changes.
 - **Options considered:** Route-level fetching with `loader` and `loaderDeps`, or component-level fetching with `useEffect` and local request state. Considered dependency changes, loading and error behavior, and learning goals. Reading: TanStack Router's Data Loading guide.
 - **Decision & justification:** Route loader. Студентка уже много работала с `useEffect` в первом задании и хочет попробовать новую для неё возможность: «loader ... это новая фича. Почему бы не попробовать его?»
-- **Concepts explained:** Route-level loading, loader dependencies derived from validated search params, and `Route.useLoaderData`.
-- **TODO:** Connect the loader to validated search params, handle loading and errors, and mock the network in the routing test.
+- **Concepts explained:** Route-level loading, loader dependencies derived from validated search params, `Route.useLoaderData`, typed async API responses, and mocking a module's async function with Vitest.
+- **TODO:** Connect pagination and search controls, and handle loading, empty results, and errors.
 - **Skills used:** /options, /log-decision.
+
+## 2026-12-20 — Catalog list rendering
+
+- **Did:** The student transferred the character row and list from the Figma Make reference, adapted them to CSS Modules, displayed real avatar URLs and names from the API, and passed loader results into `CharacterList`. TypeScript, Oxlint, and the routing test passed; the student confirmed the list appears in the browser.
+- **Options considered:** Use the project’s existing shared component organization and the Figma Make list/row markup, adapting its static demo data to typed API data.
+- **Decision & justification:** Continued the student's prior decision to keep visual components in `components/` and adopted the `CharacterRow` and `CharacterList` names used in the visual reference.
+- **Concepts explained:** Typed character props, list rendering with stable keys, optional selected ID, decorative image alternatives, and CSS attribute selectors for selection styling.
+- **TODO:** Add pagination and search, remove temporary diagnostic text, and connect selection to the detail route.
+
+## 2026-12-20 — Page layout styles
+
+- **Did:** Compared the catalog route with the Figma Make `Catalog.tsx` and `Catalog.css` screen layout and discussed where to place route-level styles.
+- **Options considered:** CSS Modules alongside route files in `src/routes/`, or page-level CSS Modules together in `src/styles/` with the existing root layout styles.
+- **Decision & justification:** Keep page-level styles in `src/styles/`. Студентке удобнее хранить стили страниц отдельно, поскольку `RootLayout` уже оформлен таким же образом.
+- **Concepts explained:** Route components as page content, shared root layout, page-level versus component-level CSS Modules, and the route generator's treatment of CSS files.
+- **TODO:** Adapt the catalog screen layout and style the About route when its content is implemented.

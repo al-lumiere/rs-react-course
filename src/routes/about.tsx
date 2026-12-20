@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import styles from '../styles/about.module.css';
 
 export const Route = createFileRoute('/about')({
   component: Index,
@@ -6,8 +7,12 @@ export const Route = createFileRoute('/about')({
 
 function Index() {
   return (
-    <div className="p-2">
-      <h3>О проекте</h3>
+    <div className={styles.about}>
+      <h1>О проекте</h1>
+      <p>Автор: Александра Плетежёва</p>
+      <a className={styles.aboutCourse} href="https://rs.school/courses/reactjs">
+        Курс RS School React
+      </a>
     </div>
   );
 }

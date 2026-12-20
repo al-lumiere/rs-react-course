@@ -1,0 +1,13 @@
+.about {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.aboutCourse {
+  color: var(--color-accent-secondary);
+  font-family: var(--font-semibold);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-position: from-font;
+}

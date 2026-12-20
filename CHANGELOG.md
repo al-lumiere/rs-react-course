@@ -148,3 +148,19 @@
 - **Decision & justification:** Keep the current `SearchBar`. Студентка пока не видит повторного применения debounce в проекте и не хочет переносить логику в растущий компонент маршрута только ради устранения предупреждения.
 - **Concepts explained:** Component responsibility, navigation callbacks, and the distinction between a lint warning and a lint error.
 - **TODO:** Retain the function-length warning for now; revisit the structure if a genuine opportunity for reuse arises. TypeScript, formatting, and the routing test passed, and Oxlint exited successfully with the warning.
+
+## 2026-12-20 — Remaining work sequence
+
+- **Did:** Reconciled the current implementation with the remaining task requirements after the search commit.
+- **Options considered:** Finish the static About screen and master-detail route first, or address the remaining unit and E2E test strategy immediately.
+- **Decision & justification:** Finish About, then master-detail. Deferred by student — revisit the unit and Playwright test strategy and coverage in a dedicated session tomorrow, after the remaining UI functionality is in place.
+- **Concepts explained:** Remaining functional requirements, unit coverage thresholds, user-visible E2E journeys, and deployment with SPA fallback.
+- **TODO:** Implement About and master-detail, then decide and implement the remaining test scenarios and deploy the app.
+
+## 2026-12-20 — About page
+
+- **Did:** The student replaced the About route placeholder with the page markup and CSS Module, added her author information and an external link to the official RS School React course, and renamed the Header link to «О проекте».
+- **Options considered:** Keep the existing route as the page component and use the previously chosen page-level CSS Module structure.
+- **Decision & justification:** Reuse the existing About route and the dedicated styles folder, following the student's earlier page-style organization decision.
+- **Concepts explained:** Route content within a shared root layout and native anchor links for external destinations.
+- **TODO:** Finish master-detail; revisit automated test coverage and deployment in the next session.

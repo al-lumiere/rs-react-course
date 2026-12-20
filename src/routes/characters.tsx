@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { fetchCharacters } from '../api/characters';
 import { CharacterList } from '../components/CharacterList/CharacterList';
+import { Pagination } from '../components/Pagination/Pagination';
 import { z } from 'zod';
 import styles from '../styles/characters.module.css';
 
@@ -24,6 +25,7 @@ export const Route = createFileRoute('/characters')({
 
 function Index() {
   const loaderData = Route.useLoaderData();
+  const { page } = Route.useSearch();
 
   return (
     <div className={styles.catalog}>
@@ -31,6 +33,7 @@ function Index() {
       <div className={styles.catalogLayout}>
         <div className={styles.catalogResults}>
           <CharacterList characters={loaderData.results} />
+          <Pagination currentPage={page} totalPages={loaderData.info.pages} />
         </div>
       </div>
     </div>

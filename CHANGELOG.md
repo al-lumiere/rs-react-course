@@ -106,3 +106,20 @@
 - **Decision & justification:** Keep page-level styles in `src/styles/`. Студентке удобнее хранить стили страниц отдельно, поскольку `RootLayout` уже оформлен таким же образом.
 - **Concepts explained:** Route components as page content, shared root layout, page-level versus component-level CSS Modules, and the route generator's treatment of CSS files.
 - **TODO:** Adapt the catalog screen layout and style the About route when its content is implemented.
+
+## 2026-12-20 — Pagination navigation
+
+- **Did:** Discussed how pagination controls update the validated URL state; the student created the `Pagination` component and CSS Module, rendered links from the API page count, connected current and total pages, and disabled navigation at the boundaries. The student confirmed that page navigation preserves the name filter; TypeScript and Oxlint passed.
+- **Options considered:** Declarative navigation using TanStack `Link` and its `search` prop, or buttons with a `useNavigate` handler. Considered retaining the current name filter, disabled states, and active-page styling. Reading: TanStack Router's Writing Search Params guide.
+- **Decision & justification:** Use `Link`. Студентке «удобнее линк использовать» for pagination, continuing the declarative navigation approach used in the Header.
+- **Concepts explained:** Updating URL search params while preserving other values, the current page as route state, and deriving links from the total page count.
+- **TODO:** Limit the visible page numbers to a compact range, add automated pagination coverage, and implement user-facing loading and error states.
+- **Skills used:** /options, /log-decision.
+
+## 2026-12-20 — Compact pagination display
+
+- **Did:** Compared a compact three-page window with a version containing boundary pages and ellipses. The student implemented a moving numeric range, de-duplicated the boundary pages, inserted ellipses in numeric gaps, prevented rendering when no pages are available, and styled numeric active states separately from navigation arrows. The student verified the visual result in the browser. TypeScript, Oxlint, and the existing routing test passed.
+- **Options considered:** Show neighboring page numbers only, or show the first and last pages with neighboring numbers and ellipses between non-consecutive ranges.
+- **Decision & justification:** Show boundary pages and ellipses. Студентка отметила, что второй вариант ей «чуть больше нравится».
+- **Concepts explained:** Separating the visible pagination controls from the full number of available pages, bounded ranges, array indices versus values, spread syntax, `Set`, gap detection, and keyed Fragments.
+- **TODO:** Add targeted automated coverage for first/last pages and filtered navigation.

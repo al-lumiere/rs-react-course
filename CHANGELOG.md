@@ -172,3 +172,11 @@
 - **Decision & justification:** Implement details as a child of `/characters`, following the earlier URL-schema decision and the task's nested `Outlet` requirement.
 - **Concepts explained:** Dynamic path params, typed links, preserving parent search, nested outlets, optional route matching with `useMatch`, deriving selection and layout from route state, and loading a single API resource with the child's path parameter and abort signal.
 - **TODO:** Render the full details panel from Figma, add a close control, and handle loading and missing characters.
+
+## 2026-12-20 — Character details presentation
+
+- **Did:** The student transferred the details panel from Figma, connected the loaded character, displayed its real image, name, species, and status, and adjusted the catalog's two-column grid to 3fr/2fr with a full-width details panel.
+- **Options considered:** Preserve the fixed 322 px panel from the reference within a bounded catalog, or use proportional columns that give the details panel more room.
+- **Decision & justification:** Use proportional columns. Студентка хотела, чтобы список занимал меньше ширины, а карточка деталей — больше; выбранная раскладка ей понравилась.
+- **Concepts explained:** Relative grid column sizing, component width constraints, responsive layout, and passing loaded detail data through props.
+- **TODO:** Connect the close link, render the pending/loading state, and handle missing character IDs and unexpected errors. TypeScript and the existing routing test passed; formatting remains to be run.

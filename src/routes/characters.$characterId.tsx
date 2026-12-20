@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { fetchCharacterById } from '../api/characters';
+import { CharacterDetails } from '../components/CharacterDetails/CharacterDetails';
 
 export const Route = createFileRoute('/characters/$characterId')({
   component: Index,
@@ -13,7 +14,7 @@ function Index() {
 
   return (
     <div>
-      <p>{loaderData.name}</p>
+      <CharacterDetails character={loaderData} variant={'details'} />
     </div>
   );
 }

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CharactersRouteImport } from './routes/characters'
+import { Route as CharactersCharacterIdRouteImport } from './routes/characters.$characterId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,43 @@ const CharactersRoute = CharactersRouteImport.update({
   path: '/characters',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CharactersCharacterIdRoute = CharactersCharacterIdRouteImport.update({
+  id: '/$characterId',
+  path: '/$characterId',
+  getParentRoute: () => CharactersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/characters': typeof CharactersRoute
+  '/characters': typeof CharactersRouteWithChildren
+  '/characters/$characterId': typeof CharactersCharacterIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/characters': typeof CharactersRoute
+  '/characters': typeof CharactersRouteWithChildren
+  '/characters/$characterId': typeof CharactersCharacterIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/characters': typeof CharactersRoute
+  '/characters': typeof CharactersRouteWithChildren
+  '/characters/$characterId': typeof CharactersCharacterIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/characters'
+  fullPaths: '/' | '/about' | '/characters' | '/characters/$characterId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/characters'
-  id: '__root__' | '/' | '/about' | '/characters'
+  to: '/' | '/about' | '/characters' | '/characters/$characterId'
+  id: '__root__' | '/' | '/about' | '/characters' | '/characters/$characterId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  CharactersRoute: typeof CharactersRoute
+  CharactersRoute: typeof CharactersRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -82,13 +91,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CharactersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/characters/$characterId': {
+      id: '/characters/$characterId'
+      path: '/$characterId'
+      fullPath: '/characters/$characterId'
+      preLoaderRoute: typeof CharactersCharacterIdRouteImport
+      parentRoute: typeof CharactersRoute
+    }
   }
 }
+
+interface CharactersRouteChildren {
+  CharactersCharacterIdRoute: typeof CharactersCharacterIdRoute
+}
+
+const CharactersRouteChildren: CharactersRouteChildren = {
+  CharactersCharacterIdRoute: CharactersCharacterIdRoute,
+}
+
+const CharactersRouteWithChildren = CharactersRoute._addFileChildren(
+  CharactersRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  CharactersRoute: CharactersRoute,
+  CharactersRoute: CharactersRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

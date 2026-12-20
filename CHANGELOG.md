@@ -164,3 +164,11 @@
 - **Decision & justification:** Reuse the existing About route and the dedicated styles folder, following the student's earlier page-style organization decision.
 - **Concepts explained:** Route content within a shared root layout and native anchor links for external destinations.
 - **TODO:** Finish master-detail; revisit automated test coverage and deployment in the next session.
+
+## 2026-12-20 — Master-detail routing
+
+- **Did:** The student added the flat dynamic child route `characters.$characterId.tsx`, rendered it through a second `Outlet` beside catalog results, linked each character row with typed path params while preserving list search params, and derived the selected ID and two-column layout from the active child match. She added `fetchCharacterById`, passed the child loader's path parameter and abort signal to it, and temporarily displayed the loaded character's name. She confirmed the routing behavior works in the browser; TypeScript and the existing routing test passed.
+- **Options considered:** The previously selected nested character-ID path with parent search params, using the existing flat file-based route organization.
+- **Decision & justification:** Implement details as a child of `/characters`, following the earlier URL-schema decision and the task's nested `Outlet` requirement.
+- **Concepts explained:** Dynamic path params, typed links, preserving parent search, nested outlets, optional route matching with `useMatch`, deriving selection and layout from route state, and loading a single API resource with the child's path parameter and abort signal.
+- **TODO:** Render the full details panel from Figma, add a close control, and handle loading and missing characters.

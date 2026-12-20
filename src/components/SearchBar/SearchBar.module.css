@@ -1,0 +1,15 @@
+.searchBar {
+  display: block;
+  width: min(100%, 480px);
+  min-height: 48px;
+  padding: 11px 15px;
+  border: 1px solid var(--color-border-control);
+  border-radius: 8px;
+  background: var(--color-bg-control);
+  color: var(--color-text-primary);
+}
+
+.searchBar::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}

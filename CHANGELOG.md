@@ -123,3 +123,28 @@
 - **Decision & justification:** Show boundary pages and ellipses. Студентка отметила, что второй вариант ей «чуть больше нравится».
 - **Concepts explained:** Separating the visible pagination controls from the full number of available pages, bounded ranges, array indices versus values, spread syntax, `Set`, gap detection, and keyed Fragments.
 - **TODO:** Add targeted automated coverage for first/last pages and filtered navigation.
+
+## 2026-12-20 — Search interaction
+
+- **Did:** Compared submitting a search explicitly with applying the search after a typing pause. The student created a controlled `SearchBar`, passed the URL name into it, added a 400 ms timeout with cleanup, navigated with the new name and page 1, and added guarded state synchronization for changes to the URL name. She stored the timer in a ref for immediate Enter confirmation, shared the navigation callback between debounce and Enter, and switched the input's URL name source to `useLocation` so it does not depend on the loaded match. She reported the search works; TypeScript passed and Oxlint reports only a function-length warning.
+- **Options considered:** Form submission (including Enter without an explicit button), or debounced live search with optional immediate Enter confirmation. Considered the Figma input-only layout, request frequency, and keeping the visible list synchronized with the URL.
+- **Decision & justification:** Debounced search. Студентка уже реализовывала поиск с подтверждением в прошлом задании и хочет попробовать debounce; она также спросила, можно ли сохранить немедленное подтверждение через Enter.
+- **Concepts explained:** Debouncing input, timer cleanup, `useRef` for a timer handle, Enter confirmation, `useCallback`, synchronization of draft input with the current URL through `useLocation`, resetting the page to 1 when the applied name filter changes, and passing the TanStack loader's `AbortSignal` to `fetch`. The student connected the abort signal; TypeScript and the existing routing test passed.
+- **TODO:** Verify search synchronization with rapid typing and slow requests, add search test coverage, and implement custom loading and unexpected-error UI.
+- **Skills used:** /options, /log-decision.
+
+## 2026-12-20 — Empty search results
+
+- **Did:** The student handled list API responses with HTTP 404 by returning an empty paginated response and rendering a message when `results` has no entries, while keeping `SearchBar` available. TypeScript and the existing routing test passed.
+- **Options considered:** Treat a character-list 404 as an empty response for any requested page, or distinguish no matches on the first page from an out-of-range page and surface the latter as an error.
+- **Decision & justification:** Keep the general empty-list handling for character-list 404 responses. Студентка отметила, что обычная навигация уже ограничена допустимыми страницами и пользователь не может перейти за границы каталога через пагинацию.
+- **Concepts explained:** The difference between a missing application route, an HTTP response with no matching list results, and an unexpected request error; handling a typed empty response and keeping the search control mounted.
+- **TODO:** Confirm the no-results message and recovery after changing/clearing the query in the browser; add coverage and a custom error UI for unexpected failures.
+
+## 2026-12-20 — Search component scope
+
+- **Did:** Reviewed the `SearchBar` function-length warning.
+- **Options considered:** Keep the current component, move navigation into the catalog route and pass a callback, or extract a reusable debounce hook. Considered the available reuse cases, route component size, and the additional complexity of refactoring.
+- **Decision & justification:** Keep the current `SearchBar`. Студентка пока не видит повторного применения debounce в проекте и не хочет переносить логику в растущий компонент маршрута только ради устранения предупреждения.
+- **Concepts explained:** Component responsibility, navigation callbacks, and the distinction between a lint warning and a lint error.
+- **TODO:** Retain the function-length warning for now; revisit the structure if a genuine opportunity for reuse arises. TypeScript, formatting, and the routing test passed, and Oxlint exited successfully with the warning.

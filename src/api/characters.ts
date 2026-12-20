@@ -59,10 +59,17 @@ export async function fetchCharacters(
   return await response.json();
 }
 
-export async function fetchCharacterById(id: number, signal: AbortSignal): Promise<Character> {
+export async function fetchCharacterById(
+  id: number,
+  signal: AbortSignal,
+): Promise<Character | null> {
   const url = new URL(`https://rickandmortyapi.com/api/character/${id}`);
 
   const response = await fetch(url, { signal });
+
+  if (response.status === 404) {
+    return null;
+  }
 
   if (!response.ok) {
     throw new Error(`Response status: ${response.status}`);

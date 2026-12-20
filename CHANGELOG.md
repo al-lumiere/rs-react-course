@@ -175,8 +175,26 @@
 
 ## 2026-12-20 — Character details presentation
 
-- **Did:** The student transferred the details panel from Figma, connected the loaded character, displayed its real image, name, species, and status, and adjusted the catalog's two-column grid to 3fr/2fr with a full-width details panel.
+- **Did:** The student transferred the details panel from Figma, connected the loaded character, displayed its real image, name, species, and status, adjusted the catalog's two-column grid to 3fr/2fr with a full-width details panel, added a close link to the parent route preserving the list search, and registered the loading skeleton as the detail route's `pendingComponent`.
 - **Options considered:** Preserve the fixed 322 px panel from the reference within a bounded catalog, or use proportional columns that give the details panel more room.
 - **Decision & justification:** Use proportional columns. Студентка хотела, чтобы список занимал меньше ширины, а карточка деталей — больше; выбранная раскладка ей понравилась.
-- **Concepts explained:** Relative grid column sizing, component width constraints, responsive layout, and passing loaded detail data through props.
-- **TODO:** Connect the close link, render the pending/loading state, and handle missing character IDs and unexpected errors. TypeScript and the existing routing test passed; formatting remains to be run.
+- **Concepts explained:** Relative grid column sizing, component width constraints, responsive layout, passing loaded detail data through props, closing a nested route, discriminated union props, and route-level pending UI.
+- **TODO:** Verify pending UI under a slow connection and handle missing character IDs and unexpected errors. TypeScript and the existing routing test passed; formatting remains to be run.
+
+## 2026-12-20 — Missing character handling
+
+- **Did:** Discussed the difference between a missing character resource and a failed request after implementing the details panel. The student changed `fetchCharacterById` to return `null` for HTTP 404, checked the ID in the child loader, and explicitly threw a not-found error targeting the root route for invalid or missing characters. She confirmed the behavior works; TypeScript and the existing routing test passed.
+- **Options considered:** Reuse the root 404 page for an unknown character ID, or keep the catalog and render a localized not-found panel. Reading: TanStack Router's Not Found Errors guide.
+- **Decision & justification:** Use the common 404 page for a missing character, consistent with the student's earlier preference for a single shared error page.
+- **Concepts explained:** API-level 404 versus missing routes, explicit `notFound()` from a loader, and targeting the root route's fallback.
+- **TODO:** Confirm the positive-ID guard excludes zero and implement user-facing handling for unexpected request errors.
+
+## 2026-12-20 — Unexpected request errors
+
+- **Did:** Discussed how to replace the TanStack Router default technical error screen for unexpected request failures. The student generalized `NotFoundPage` into `ErrorPage`, registered both variants in the router, and connected the retry button through `router.invalidate()`.
+- **Options considered:** Route-specific `errorComponent` or a shared `defaultErrorComponent` configured on the router. Reading: TanStack Router's Data Loading guide (Handling Errors).
+- **Decision & justification:** Use a shared error component, following the student's existing preference for common error handling across the application. The student proposed reusing the existing `NotFoundPage` presentation and chose two complete JSX branches because she finds them more readable than separate conditions on several individual elements, accepting a small duplicated catalog link.
+- **Concepts explained:** The difference between not-found and request errors, route-level error boundaries, and the option to retry a route loader.
+- **TODO:** Add automated error and retry coverage in the testing session. The student confirmed the custom request-error UI and successful retry after restoring the network in Chrome DevTools; the production build and existing routing test passed.
+
+**2026-12-20 — CI status:** The CI run for commit `9d92668` failed at `pnpm coverage` (42.71% statements, 43.87% lines, 38.09% functions, 48.14% branches) and at the unchanged starter Playwright check for the English placeholder heading. These are open items for the testing session the student scheduled for tomorrow.

@@ -14,13 +14,17 @@
  */
 import { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
-import { NotFoundPage } from './components/NotFoundPage/NotFoundPage';
+import { ErrorPage } from './components/ErrorPage/ErrorPage';
 import './styles/global.css';
 
 import { RouterProvider, createRouter } from '@tanstack/react-router';
 import { routeTree } from './routeTree.gen';
 
-const router = createRouter({ routeTree, defaultNotFoundComponent: () => <NotFoundPage /> });
+const router = createRouter({
+  routeTree,
+  defaultNotFoundComponent: () => <ErrorPage variant="notFound" />,
+  defaultErrorComponent: () => <ErrorPage variant="error" />,
+});
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router;

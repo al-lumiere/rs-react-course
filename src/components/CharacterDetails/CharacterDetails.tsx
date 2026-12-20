@@ -1,25 +1,36 @@
+import { Link } from '@tanstack/react-router';
 import type { Character } from '../../api/characters';
 import styles from './CharacterDetails.module.css';
 
-type CharacterDetailsProps = {
-  variant: 'details' | 'loading';
-  character: Character;
-};
+type CharacterDetailsProps =
+  | { variant: 'loading'; character?: never }
+  | { variant: 'details'; character: Character };
 
 export function CharacterDetails({ variant, character }: CharacterDetailsProps) {
   const loading = variant === 'loading';
 
   return (
-    <section className={styles.characterDetails} aria-labelledby="details-title">
+    <section
+      className={
+        loading
+          ? `${styles.characterDetails} ${styles.characterDetailsLoading}`
+          : styles.characterDetails
+      }
+      aria-labelledby="details-title"
+    >
       <div className={styles.characterDetailsToolbar}>
         {loading && (
           <h1 className={styles.characterDetailsLoadingTitle} id="details-title">
             Загрузка карточки…
           </h1>
         )}
-        <button className={styles.characterDetailsClose} type="button" disabled>
+        <Link
+          to="/characters"
+          search={(previous) => previous}
+          className={styles.characterDetailsClose}
+        >
           Закрыть
-        </button>
+        </Link>
       </div>
 
       {loading ? (

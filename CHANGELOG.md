@@ -72,3 +72,21 @@
 - **Concepts explained:** Route-specific handlers, the router-wide default handler, fuzzy not-found matching, and semantic page structure within the shared layout.
 - **TODO:** Add automated coverage for unknown URLs and the return link.
 - **Skills used:** /explain, /options, /log-decision.
+
+## 2026-12-20 — Catalog URL schema
+
+- **Did:** Compared URL schemes for pagination, search, and an open character detail route. The student installed Zod v4 and defined the search schema directly in `validateSearch`, with defaults for missing values. She chose to surface validation errors for invalid page values. The student confirmed that opening the catalog without query parameters produces `/characters?page=1&search=` in the browser, then renamed `search` to `name` to match the character API's name filter.
+- **Options considered:** Search parameters for page and search with a nested character ID path (`/characters/42?page=2&search=rick`), or a dynamic page path and nested character ID (`/characters/page/2/42?search=rick`). Compared URL readability, preserving list state during detail navigation, validation, and route structure. Reading: `docs/router.md` (Basic Routing and Hooks) and TanStack Router's Search Params and Path Params guides.
+- **Decision & justification:** Use search params for page and search, and a nested path param for the character ID. Студентка выбрала первый вариант, потому что он кажется ей «интереснее ... в реализации».
+- **Concepts explained:** Path and search parameters, typed search validation, `Route.useSearch`, `Route.useParams`, updating URL state through router navigation, and Zod v4 defaults versus fallbacks.
+- **TODO:** Connect pagination, search, data loading, and the nested character detail route; keep the current page in the URL through all navigation. Define the user-facing validation error UI.
+- **Skills used:** /options, /explain, /log-decision.
+
+## 2026-12-20 — Catalog data loading
+
+- **Did:** Compared TanStack Router route loaders with fetching in a component using `useEffect`. The student defined the API character and paginated response types and wrote `fetchCharacters` with typed return data, URL search parameters, and an HTTP status check that propagates errors. TypeScript and Oxlint passed.
+- **Options considered:** Route-level fetching with `loader` and `loaderDeps`, or component-level fetching with `useEffect` and local request state. Considered dependency changes, loading and error behavior, and learning goals. Reading: TanStack Router's Data Loading guide.
+- **Decision & justification:** Route loader. Студентка уже много работала с `useEffect` в первом задании и хочет попробовать новую для неё возможность: «loader ... это новая фича. Почему бы не попробовать его?»
+- **Concepts explained:** Route-level loading, loader dependencies derived from validated search params, and `Route.useLoaderData`.
+- **TODO:** Connect the loader to validated search params, handle loading and errors, and mock the network in the routing test.
+- **Skills used:** /options, /log-decision.

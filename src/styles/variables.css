@@ -1,0 +1,26 @@
+:root {
+  --color-bg-page: #120e22;
+  --color-bg-header: #1c1731;
+  --color-bg-surface: #211a37;
+  --color-bg-control: #2a2244;
+  --color-bg-disabled: #242036;
+  --color-bg-selected: #293e26;
+  --color-text-primary: #f4f0ff;
+  --color-text-secondary: #c1b8d8;
+  --color-text-disabled: #9a92b0;
+  --color-text-on-accent: #182509;
+  --color-accent-primary: #bdf65a;
+  --color-accent-secondary: #8cdefa;
+  --color-accent-notice: #f6d96d;
+  --color-border-default: #4d4266;
+  --color-border-control: #8178a2;
+  --color-divider: #3b3151;
+  --color-skeleton: #554873;
+  --color-avatar-rick: #427487;
+  --color-avatar-morty: #7d6534;
+  --color-avatar-summer: #95546b;
+  --color-avatar-beth: #6b56a1;
+  --page-gutter: 64px;
+  --font-regular: 'Inter:Regular', Inter, system-ui, sans-serif;
+  --font-semibold: 'Inter:Semi Bold', Inter, system-ui, sans-serif;
+}

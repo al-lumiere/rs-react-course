@@ -1,0 +1,339 @@
+.weatherCard {
+  --a-x: 2%;
+  --a-y: 4%;
+  --b-x: 102%;
+  --b-y: 96%;
+  --c-x: -2%;
+  --c-y: 102%;
+  --d-x: 96%;
+  --d-y: 7%;
+  --r-start: -12deg;
+  --r-end: -8deg;
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  border: 1px solid rgb(255 255 255 / 82%);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse 78% 58% at var(--a-x) var(--a-y), var(--card-a) 0%, transparent 66%),
+    radial-gradient(ellipse 72% 59% at var(--d-x) var(--d-y), var(--card-d) 0%, transparent 64%),
+    radial-gradient(ellipse 88% 68% at var(--c-x) var(--c-y), var(--card-c) 0%, transparent 68%),
+    radial-gradient(ellipse 86% 64% at var(--b-x) var(--b-y), var(--card-b) 0%, transparent 68%),
+    var(--card-base);
+  background-size: 122% 122%;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 96%),
+    inset 1px 0 0 rgb(255 255 255 / 48%),
+    inset 0 -1px 0 rgb(39 44 56 / 8%),
+    inset 0 0 40px rgb(255 255 255 / 14%),
+    0 24px 50px rgb(53 47 45 / 12%);
+  animation: gradient-drift 16s ease-in-out infinite alternate;
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.weatherCard:nth-child(2n) {
+  --a-x: 102%;
+  --a-y: -4%;
+  --b-x: -8%;
+  --b-y: 94%;
+  --c-x: 95%;
+  --c-y: 108%;
+  --d-x: 7%;
+  --d-y: 18%;
+  --r-start: 16deg;
+  --r-end: 11deg;
+}
+
+.weatherCard:nth-child(3n) {
+  --a-x: -8%;
+  --a-y: 52%;
+  --b-x: 104%;
+  --b-y: 12%;
+  --c-x: 54%;
+  --c-y: 112%;
+  --d-x: 58%;
+  --d-y: -12%;
+  --r-start: -24deg;
+  --r-end: -18deg;
+}
+
+.weatherCard:nth-child(4n) {
+  --a-x: 74%;
+  --a-y: -12%;
+  --b-x: 108%;
+  --b-y: 72%;
+  --c-x: -12%;
+  --c-y: 92%;
+  --d-x: 2%;
+  --d-y: 8%;
+  --r-start: 7deg;
+  --r-end: 13deg;
+}
+
+.weatherCard::before {
+  position: absolute;
+  z-index: 0;
+  width: 145%;
+  height: 42%;
+  top: 35%;
+  left: -22%;
+  transform: rotate(var(--r-start));
+  border-radius: 42% 58% 67% 33% / 61% 38% 62% 39%;
+  background:
+    radial-gradient(ellipse at 12% 50%, var(--card-a) 0%, transparent 42%),
+    radial-gradient(ellipse at 88% 50%, var(--card-b) 0%, transparent 44%), rgb(255 255 255 / 38%);
+  content: '';
+  filter: blur(36px);
+  opacity: 0.72;
+  animation: color-ribbon 13s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.weatherCard:nth-child(2n)::before {
+  top: 22%;
+  left: -13%;
+  border-radius: 64% 36% 44% 56% / 32% 63% 37% 68%;
+  animation-delay: -4s;
+}
+
+.weatherCard:nth-child(3n)::before {
+  top: 46%;
+  left: -30%;
+  border-radius: 33% 67% 59% 41% / 66% 29% 71% 34%;
+  animation-delay: -8s;
+}
+
+.weatherCard:nth-child(4n)::before {
+  top: 28%;
+  left: -18%;
+  border-radius: 56% 44% 31% 69% / 43% 65% 35% 57%;
+  animation-delay: -11s;
+}
+
+.weatherCard::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background-image: url('../../../assets/noiseOne.png');
+  background-size: 120px 120px;
+  content: '';
+  mix-blend-mode: overlay;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.weatherCard:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 100%),
+    inset 1px 0 0 rgb(255 255 255 / 54%),
+    inset 0 -1px 0 rgb(39 44 56 / 9%),
+    inset 0 0 40px rgb(255 255 255 / 18%),
+    0 32px 65px rgb(53 47 45 / 18%);
+}
+
+.cardGlow {
+  position: absolute;
+  z-index: 0;
+  width: 80%;
+  height: 40%;
+  right: -25%;
+  bottom: 10%;
+  transform: rotate(-24deg);
+  border-radius: 50%;
+  background: var(--card-c);
+  filter: blur(42px);
+  opacity: 0.62;
+  animation: glow-drift 9s ease-in-out infinite alternate;
+}
+
+.cardTop,
+.weatherMain,
+.conditionRow {
+  position: relative;
+  z-index: 2;
+}
+
+.cardTop {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.cardNotice {
+  position: absolute;
+  z-index: 3;
+  top: 72px;
+  left: 23px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid rgb(255 255 255 / 58%);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 72%);
+  color: #3e3d45;
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.cardNotice.isError {
+  border-color: rgb(157 62 88 / 16%);
+  background: rgb(255 239 244 / 86%);
+  color: #983c55;
+}
+
+.country {
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.62;
+  font-variation-settings: 'opsz' 14;
+}
+
+.cardTop h2 {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.cardControls {
+  display: flex;
+  gap: 7px;
+}
+
+.removeButton,
+.refreshButton {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 25%);
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.removeButton:hover,
+.refreshButton:hover {
+  background: rgb(255 255 255 / 50%);
+}
+
+.removeButton img,
+.refreshButton img {
+  width: 15px;
+  height: 15px;
+}
+
+.refreshButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.refreshButton.isRefreshing img {
+  animation: refresh-spin 800ms linear infinite;
+}
+
+.weatherMain {
+  display: flex;
+  min-height: 152px;
+  align-items: center;
+  justify-content: center;
+}
+
+.temperature {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-pixel);
+  line-height: 1;
+  letter-spacing: -0.075em;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: 'ROND' 0;
+}
+
+.temperature span {
+  font-size: clamp(78px, 7vw, 106px);
+  font-weight: 800;
+}
+
+.temperature sup {
+  position: static;
+  margin: 0 0 0 5px;
+  font-size: 30px;
+  font-weight: 700;
+  font-family: var(--font-pixel);
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+.conditionRow {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.conditionRow p {
+  font-size: 17px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 14;
+}
+
+.conditionRow .updatedTime {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.52;
+  font-variation-settings: 'opsz' 14;
+}
+
+.conditionRow span {
+  font-size: 13px;
+  font-family: var(--font-body);
+  opacity: 0.68;
+  font-variation-settings: 'opsz' 14;
+}
+
+.freezing {
+  --card-base: #dbeeff;
+  --card-a: #284cc9;
+  --card-b: #39c7ed;
+  --card-c: #7c45db;
+  --card-d: #ffffff;
+}
+
+.cold {
+  --card-base: #e3f3ff;
+  --card-a: #347dd8;
+  --card-b: #7851d6;
+  --card-c: #65d1ed;
+  --card-d: #ffffff;
+}
+
+.warm {
+  --card-base: #fff0df;
+  --card-a: #ff765d;
+  --card-b: #ffc72f;
+  --card-c: #f052a1;
+  --card-d: #fffdf8;
+}
+
+.hot {
+  --card-base: #ffe5d4;
+  --card-a: #f72d83;
+  --card-b: #ffd21c;
+  --card-c: #ff5e4d;
+  --card-d: #fffaf0;
+}

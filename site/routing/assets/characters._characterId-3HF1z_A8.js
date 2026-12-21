@@ -1,0 +1,1 @@
+import{d as e,n as t,t as n}from"./index-DNH-NBsg.js";var r=e();function i(){let e=n.useLoaderData();return(0,r.jsx)(`div`,{children:(0,r.jsx)(t,{character:e,variant:`details`})})}export{i as component};

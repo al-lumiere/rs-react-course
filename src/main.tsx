@@ -24,6 +24,7 @@ const router = createRouter({
   routeTree,
   defaultNotFoundComponent: () => <ErrorPage variant="notFound" />,
   defaultErrorComponent: () => <ErrorPage variant="error" />,
+  basepath: import.meta.env.BASE_URL,
 });
 declare module '@tanstack/react-router' {
   interface Register {

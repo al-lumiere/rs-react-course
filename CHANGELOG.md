@@ -198,3 +198,12 @@
 - **TODO:** Add automated error and retry coverage in the testing session. The student confirmed the custom request-error UI and successful retry after restoring the network in Chrome DevTools; the production build and existing routing test passed.
 
 **2026-12-20 — CI status:** The CI run for commit `9d92668` failed at `pnpm coverage` (42.71% statements, 43.87% lines, 38.09% functions, 48.14% branches) and at the unchanged starter Playwright check for the English placeholder heading. These are open items for the testing session the student scheduled for tomorrow.
+
+## 2026-12-21 — Unit and E2E testing strategy
+
+- **Did:** Reviewed the existing router smoke test, the Playwright starter spec, and the initial Vitest coverage report. The student implemented six API unit tests covering HTTP 200, 404, and 500, including URL and abort-signal assertions, six component tests covering pagination, the detail panel, and the debounce/Enter search behavior, and a route integration test for the populated catalog and selected character. All 14 tests passed. Coverage reached 83.89% statements, 86.36% lines, 84.44% functions, and 75.86% branches, meeting every threshold. TypeScript and lint passed; formatting still needs correction.
+- **Options considered:** Primarily integrated route/component tests with a mocked API, or focused unit/component tests plus the required route integration tests and browser-level user journeys. Reading: `docs/README.md` (Vitest and React Testing Library).
+- **Decision & justification:** The student prefers modular unit/component tests for individual behavior and Playwright for broader flows. «Юнит-тесты лучше делать модульными», whereas Playwright can verify how user clicks and interactions connect the parts of the app. Required routing, pagination, and detail tests will also be covered in Vitest/RTL with mocked network data.
+- **Concepts explained:** Unit/component tests, route integration, browser E2E journeys, coverage thresholds, module mocks versus spies on `fetch`, artificial HTTP responses, Arrange–Act–Assert, mock restoration, rejected promises, verifying request arguments, isolated router context, and fake timers for debounce and Enter handling.
+- **TODO:** Format the unit/RTL tests, then choose Playwright spec organization and write E2E flows.
+- **Skills used:** /test-ideas, /log-decision, /debug-coach.

@@ -341,3 +341,20 @@
 - **Follow-up:** The student chose 60 px between rows and 48 px between columns because the cards looked crowded. She set the text plus to 40 px with weight 300 and kept the filter labels lowercase for consistency with the API categories.
 
 **2026-12-28 — Note:** The student edited the catalog styling entry in CHANGELOG.md directly. The assistant had applied the existing CSS classes in catalog.tsx.
+
+## 2026-12-28 — Repeated additions to the bag
+
+- **Did:** Defined what should happen when the same product is added more than once. The existing CartItem type already has id and quantity.
+- **Options considered:** Append a row per click or keep one row per product ID. Considered quantity changes, removal and totals (docs/TASK.md, features 3 and 4).
+- **Decision & justification:** I chose one row per product ID. With a separate row for each click, I would have to count matching IDs and would have no use for quantity. Updating quantity lets the cart item display it directly.
+- **Concepts explained:** The number of distinct products can differ from the sum of their quantities.
+- **TODO:** Connect addToCart to the product cards and verify that repeated clicks update the same row.
+
+## 2026-12-28 — Your bag counter
+
+- **Did:** Defined the expected badge value for a bag with three backpacks and two shirts.
+- **Options considered:** Show the number of distinct products (2) or the total number of units (5), as discussed for the cart summary in docs/TASK.md, feature 4.
+- **Decision & justification:** I want the badge to show 5 because it should count every unit in the bag, including repeated purchases of the same product.
+- **Concepts explained:** Each cart row displays its own quantity. The badge sums quantities across rows.
+- **TODO:** Use the same total for the visible count and its accessible label. Check that an empty bag shows zero.
+- **Follow-up:** The student connected the product card click to addToCart and used the sum of quantities for the badge and its accessible label. She confirmed that the counter works. TypeScript and lint passed. Oxfmt flagged src/store/useShopStore.ts.

@@ -8,6 +8,7 @@ type ShopStore = {
   status: RequestStatus;
   error: string | null;
   loadProducts: () => Promise<void>;
+  addToCart: (id: CartItem['id']) => void;
 };
 
 export const useShopStore = create<ShopStore>()((set) => ({
@@ -27,4 +28,21 @@ export const useShopStore = create<ShopStore>()((set) => ({
       set({ status: 'error', error: message });
     }
   },
+
+  addToCart: (id) =>
+    set((state) => {
+      const hasItem = state.cart.some((item) => item.id === id);
+
+      if (hasItem) {
+        return {
+          cart: state.cart.map((item) =>
+            item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
+          ),
+        };
+      }
+
+      return {
+        cart: [...state.cart, { id, quantity: 1 }],
+      };
+    }),
 }));

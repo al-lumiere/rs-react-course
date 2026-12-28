@@ -498,3 +498,21 @@
 - **Checks:** Build, formatting, the existing unit test and the Playwright smoke test passed. Lint reported two function length warnings. Statement coverage was 38.41% against the 80% threshold.
 - **Open issues:** Reloading cleared the cart. The empty screen still requested products. The header counted all stored units while the page heading counted only available units. The two smoke tests only check for the theme button.
 - **Skills used:** /state-review
+
+## 2026-12-28 — Bag counters and order summary
+
+- **Did:** Compared the header and page heading with the order summary when a product is unavailable.
+- **Options considered:** Count all units or only available units in both bag counters. Considered what remains in the cart until removal.
+- **Decision & justification:** I want both bag counters to include all units because unavailable items stay in my cart until I remove them. Only available units count toward Items and Total.
+- **Concepts explained:** Two units available and one unavailable means 3 in both bag counters and 2 in the summary.
+- **TODO:** Update the cart heading and check both counters after removing an unavailable item.
+
+## 2026-12-28 — Persist only the cart
+
+- **Did:** Reviewed which store fields should survive a reload.
+- **Options considered:** Manual localStorage reads and writes or Zustand persist with partialize. Considered fresh prices, availability and request state (docs/TASK.md, feature 7).
+- **Decision & justification:** I chose persist because Zustand already handles saving and restoring data. I only want to save cart. I want fresh prices and availability and have no use for the previous request's status or error.
+- **Concepts explained:** Restoring store data does not control when loadProducts runs. The page effect still requests the catalog.
+- **TODO:** Add persist and verify the saved fields and quantities after a reload.
+- **Follow-up:** Verified in Chromium with simulated product data. Both bag counters showed 3 while the summary counted 2 available units. A reload refreshed the price and removing the unavailable item brought both counters to 2. The current persist settings write products, cart, status and error to sessionStorage. The localStorage key was missing. The planned cart-only persistence is still open.
+- **Verified:** The student switched to the default localStorage and added partialize. In Chromium, only cart was present in the saved state. Quantities survived a reload and the summary used the updated price. Removing an unavailable product also updated the saved cart.

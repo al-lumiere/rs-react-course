@@ -65,10 +65,12 @@ function CartPage() {
 
   totalPrice = Math.round((totalPrice + Number.EPSILON) * 100) / 100;
 
+  const headerQuantity = cart.reduce((acc, item) => acc + item.quantity, 0);
+
   return (
     <div className={cx('cart')}>
       <h1 id="shop-heading">
-        Your bag <sup>{totalQuantity}</sup>
+        Your bag <sup>{headerQuantity}</sup>
       </h1>
       <ul className={cx('cart__list')}>
         {cart.map((item) => {

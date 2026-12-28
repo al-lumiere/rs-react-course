@@ -1,8 +1,9 @@
 import classNames from 'classnames/bind';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { useShopStore } from '../store/useShopStore';
 import { CartItem } from '../components/CartItem/CartItem';
+import { CartSummary } from '../components/CartSummary/CartSummary';
 import styles from '../styles/cart.module.css';
 
 const cx = classNames.bind(styles);
@@ -25,6 +26,17 @@ function CartPage() {
     loadProducts();
   }, [loadProducts]);
 
+  if (cart.length === 0) {
+    return (
+      <div className={cx('cart__state', 'cart__empty')}>
+        <p className={cx('cart__empty-title')}>Your cart is empty</p>
+        <Link className={cx('cart__continue')} to={'/catalog'}>
+          Continue shopping
+        </Link>
+      </div>
+    );
+  }
+
   if (status === 'idle' || status === 'loading') {
     return <p className={cx('cart__state', 'cart__message')}>Loading...</p>;
   }
@@ -40,12 +52,24 @@ function CartPage() {
     );
   }
 
-  if (cart.length === 0) {
-    return <p className={cx('cart__state', 'cart__empty')}>Your cart is empty</p>;
+  let totalQuantity = 0;
+  let totalPrice = 0;
+
+  for (const item of cart) {
+    const foundProduct = products.find((product) => product.id === item.id);
+    if (foundProduct) {
+      totalPrice += foundProduct.price * item.quantity;
+      totalQuantity += item.quantity;
+    }
   }
+
+  totalPrice = Math.round((totalPrice + Number.EPSILON) * 100) / 100;
 
   return (
     <div className={cx('cart')}>
+      <h1 id="shop-heading">
+        Your bag <sup>{totalQuantity}</sup>
+      </h1>
       <ul className={cx('cart__list')}>
         {cart.map((item) => {
           const foundProduct = products.find((product) => product.id === item.id);
@@ -76,6 +100,7 @@ function CartPage() {
           );
         })}
       </ul>
+      <CartSummary totalQuantity={totalQuantity} totalPrice={totalPrice} />
     </div>
   );
 }

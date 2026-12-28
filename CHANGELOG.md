@@ -451,3 +451,50 @@
 - **Skills used:** /figma-design-to-code
 - **Follow-up:** The two cart-related header classes were renamed as well. The empty state uses the 68 px Figma icon as a mask. Loading, retry and unavailable states follow the existing shop styles. Text, handlers and store logic stayed unchanged.
 - **Checks:** Build, formatting and the existing unit test passed. Lint passed with the existing function length warnings. An isolated Playwright Chromium session displayed the production build at 1320 × 920 using live FakeStore data. The list measured 736 px across, each row 184 px tall and photos 144 × 144 px. Verified the populated and empty views in both themes. Simulated a slow request, a 503 and a missing item. Retry restored the list and removing the unavailable item changed the count from three to two.
+
+**2026-12-28 — Note:** The student edited the previous styling entry directly. The sentence describing the assistant's CSS Module and class binding changes was removed.
+
+## 2026-12-28 — Cart summary review
+
+- **Did:** Reviewed the student's CartSummary markup, props and CSS alongside CartPage. The component currently expects one product and quantity. TypeScript reports missing props at the call site after the list.
+- **Options considered:** Derive the count and amount in CartPage or pass the rows and their current prices to CartSummary. Discussed what the summary needs to display and how to handle products missing from the latest response (docs/TASK.md, feature 4).
+- **Decision & justification:** I want the count to include repeated units and the amount to reflect current prices. How to count unavailable items is still open.
+- **Concepts explained:** A reduction accumulates values across rows. A line amount uses the unit price times the quantity. Formatting a number for display produces a string.
+- **TODO:** Connect the summary props, check the missing-product case, align the two columns and review the link styles. The existing unit test passed. Formatting flagged the summary files and cart route.
+- **Skills used:** /review, /explain
+- **Follow-up:** The student changed CartSummary to accept two numbers and summed the unit count in CartPage. TypeScript flagged out-of-scope product and quantity references and an empty totalPrice prop. Discussed a running numeric sum in a loop and formatting only at display time. The price calculation is still open.
+- **Skills used:** /debug-coach
+- **Follow-up:** The student connected both numeric props, calculated the current price of available rows in CartPage and formatted the amount in CartSummary. She added a Continue shopping link to the empty cart and requested help with the layout.
+
+## 2026-12-28 — Empty cart and summary styles
+
+- **Did:** Compared the empty state and the order summary with the existing FORME frames. The empty state class appeared on both the wrapper and its paragraph.
+- **Options considered:** Style the message and link separately or apply one style to the whole empty state. Reviewed how the wrapper, text and link inherit styles within a CSS Module.
+- **Decision & justification:** I want the link to fit the empty cart layout and the summary to sit alongside the cart items as in the design. Keep the component styles in separate modules.
+- **Concepts explained:** A repeated class applies its pseudo-element and margins to both elements. The parent controls the placement of the list and summary.
+- **TODO:** Check both links, the empty state and the summary in the browser.
+- **Follow-up:** The student added the cart heading and quantity. At her request the assistant adjusted the empty state classes, page layout and summary styles, added the arrow asset from the FORME frame and formatted the two TSX files. The cart calculation and store were unchanged.
+- **Checks:** Build, lint, formatting and the existing unit test passed, with two function length warnings. In isolated Chromium both Continue shopping links opened the catalog. Removing the last row showed a single icon and a centered link. Increasing and decreasing the first quantity changed the total from $154.55 to $264.50 and back. The summary measured 402 × 270 px at a 1320 px viewport.
+- **Open issues:** A simulated 503 showed the error screen for an empty cart. An unavailable unit still counted toward Items while the total included only available units. Review both behaviors separately from styling.
+
+## 2026-12-28 — Available units in Order summary
+
+- **Did:** Reviewed how the page calculates Items and Total when the refreshed catalog omits a product.
+- **Options considered:** Count every unit in the bag or count only the units included in the price (docs/TASK.md, feature 4).
+- **Decision & justification:** I want Items to count only the units included in Total. With two available shirts and one unavailable backpack, Items should show 2.
+- **Concepts explained:** A successful response missing a product differs from a failed request. The store already knows whether the cart is empty. The order of the page's returns controls which state appears, while the effect controls whether a request runs.
+- **TODO:** Update the summary count. Keep the empty-cart request behavior open for discussion.
+- **Skills used:** /options
+- **Follow-up:** The student now increments both the unit count and the amount inside the same product lookup check.
+
+## 2026-12-28 — Empty cart and failed price lookup
+
+- **Did:** Reviewed the existing empty and error screens and the order in which CartPage checks them.
+- **Options considered:** Give the cart contents or the catalog request status priority when the cart is empty. Discussed the separate question of whether to request prices when there are no rows.
+- **Decision & justification:** I want separate screens because having no items in my cart and a server error are different situations.
+- **Concepts explained:** An empty cart has no stored rows. A failed request leaves the rows in place. A cart can also contain unavailable items even when the summary counts zero units.
+- **TODO:** Review the order of the page's early returns and whether the empty cart should trigger a price request.
+- **Follow-up:** The student moved the empty-cart check above the request status checks. In Chromium with simulated API responses, an empty cart stayed on the empty screen during a 503. With items in the cart, the same error showed Try again. Retrying with a new price and a missing product gave 2 units at $25 each and a $50 total. The missing product remained removable. Removing the last row returned to the empty screen.
+- **Checks:** Build, formatting, the existing unit test and the Playwright smoke test passed. Lint reported two function length warnings. Statement coverage was 38.41% against the 80% threshold.
+- **Open issues:** Reloading cleared the cart. The empty screen still requested products. The header counted all stored units while the page heading counted only available units. The two smoke tests only check for the theme button.
+- **Skills used:** /state-review

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 async function addFirstProductAndOpenCart(page: Page) {
-  await page.goto("/catalog");
+  await page.goto("/#/catalog");
 
   const firstCard = page
     .getByRole("listitem")
@@ -12,7 +12,7 @@ async function addFirstProductAndOpenCart(page: Page) {
 
   await addButton.click();
   await page.getByRole("link", { name: "Your bag" }).click();
-  await expect(page).toHaveURL("/cart");
+  await expect(page).toHaveURL("/#/cart");
 
   return title;
 }
@@ -49,10 +49,10 @@ test.describe("Cart", () => {
     const title = await addFirstProductAndOpenCart(page);
 
     await page.getByRole("link", { name: "Continue shopping" }).click();
-    await expect(page).toHaveURL("/catalog");
+    await expect(page).toHaveURL("/#/catalog");
 
     await page.getByRole("link", { name: "Your bag" }).click();
-    await expect(page).toHaveURL("/cart");
+    await expect(page).toHaveURL("/#/cart");
     await expect(page.getByText(title)).toBeVisible();
 
     await page.reload();

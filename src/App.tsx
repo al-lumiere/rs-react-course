@@ -10,12 +10,12 @@
 import { useState, useEffect } from 'react';
 import type { Theme } from './ThemeContext';
 import { ThemeContext } from './ThemeContext';
-import { RouterProvider, createRouter } from '@tanstack/react-router';
+import { RouterProvider, createRouter, createHashHistory } from '@tanstack/react-router';
 import { routeTree } from './routeTree.gen';
 
 const router = createRouter({
   routeTree,
-  basepath: import.meta.env.BASE_URL,
+  history: createHashHistory(),
 });
 
 declare module '@tanstack/react-router' {

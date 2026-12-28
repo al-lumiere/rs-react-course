@@ -1,5 +1,6 @@
 import { createRootRoute, Outlet } from '@tanstack/react-router';
 import { Header } from '../components/Header/Header';
+import { NotFound } from '../components/NotFound/NotFound';
 
 const RootLayout = () => (
   <div>
@@ -10,4 +11,4 @@ const RootLayout = () => (
   </div>
 );
 
-export const Route = createRootRoute({ component: RootLayout });
+export const Route = createRootRoute({ component: RootLayout, notFoundComponent: NotFound });

@@ -13,7 +13,7 @@ test.describe("Theme", () => {
     await expect(html).toHaveAttribute("data-theme", "dark");
 
     await page.getByRole("link", { name: "Your bag" }).click();
-    await expect(page).toHaveURL("/cart");
+    await expect(page).toHaveURL("/#/cart");
     await expect(html).toHaveAttribute("data-theme", "dark");
 
     await toggle.click();

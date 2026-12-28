@@ -12,7 +12,7 @@ export function Header() {
       </p>
       <div className={cx('forme-header__actions')}>
         <ThemeToggle />
-        <button className={cx('forme-header__bag')} type="button" disabled>
+        <button className={cx('forme-header__bag')} type="button">
           <span className={cx('bag-icon')} aria-hidden="true" />
           Your bag
           <span className={cx('forme-header__badge')} aria-label="0 items">

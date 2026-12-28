@@ -12,7 +12,7 @@ export function CategoryBar({ categories }: CategoryBarProps) {
     <ul className={cx('category-bar')} aria-label="Product categories">
       <li>
         <button className={cx('category-bar__chip')} type="button" aria-pressed="true">
-          All
+          all
         </button>
       </li>
       {categories.map((category) => {

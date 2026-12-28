@@ -282,3 +282,62 @@
 - **Decision & justification:** The student chose to save the routing and component work together now to leave time for the rest of the shop. The full set of user journeys remains open.
 - **Concepts explained:** Passing the current tests and meeting the coverage thresholds are separate checks.
 - **TODO:** Coverage is below the configured thresholds for statements (63.15%), lines (66.66%) and functions (47.61%). ProductGrid, ProductCard and CategoryBar are still untested. Connect the catalog page to the store, cover the catalog and theme behavior, and update the test titles that still refer to the starting heading.
+
+## 2026-12-28 — Initial shop store
+
+- **Did:** The student created useShopStore with typed product and cart arrays and an initial idle request status. The products API module is still empty.
+- **Options considered:** An async Zustand action or a custom React hook could coordinate loading. Compared when the catalog and bag refresh data and whether the loading sequence needs to run outside React (docs/state-management.md, Zustand Path).
+- **Decision & justification:** The student implemented her earlier choice of one store because she found it more convenient. The location of the request logic is still open.
+- **Concepts explained:** In either approach, the page can trigger loading and the same API function can fetch the data. The difference is who coordinates changes to products and status.
+- **TODO:** Choose where to manage the request lifecycle and connect the catalog to ProductGrid.
+
+## 2026-12-28 — Product loading in Zustand
+
+- **Did:** Agreed on where the catalog request will be coordinated. The store currently contains the initial state only.
+- **Options considered:** An async action in useShopStore or a separate React hook. Compared how each would call the API and update the shared request status (docs/state-management.md, Zustand Path).
+- **Decision & justification:** I chose an async action in the store because it can already handle this work. I see no reason to add a hook just to repeat it.
+- **Concepts explained:** Zustand allows an action to await a request and update state with set. The action defines what happens during loading, on success and on failure.
+- **TODO:** Fetch the product list in the API module, add the async action and call it from CatalogPage. Pass the loaded products to ProductGrid.
+
+## 2026-12-28 — Product request review
+
+- **Did:** Reviewed the student's fetchProducts draft. TypeScript and Oxlint reported a syntax error at src/api/products.ts:14. The 404 branch currently returns an empty array before the HTTP error check.
+- **Options considered:** Compared the placement of the return type with the student's earlier fetchCharacters signature. Traced how an empty result and a rejected request would affect the catalog status.
+- **Decision & justification:** The student is using the previously chosen FakeStore API to practise requests with real product data. Handling a 404 as an empty list is still under review.
+- **Concepts explained:** An async function declares its Promise return type on the function signature. Awaiting the function yields its resolved value. A type annotation alone does not validate JSON at runtime.
+- **TODO:** Correct the annotation, review how the store should interpret a missing resource and rerun the type check.
+- **Skills used:** /review
+
+## 2026-12-28 — Catalog HTTP errors
+
+- **Did:** The student corrected the return type of fetchProducts and removed the special case that returned an empty array on HTTP 404.
+- **Options considered:** Treat a 404 as an empty list or let it follow the common HTTP error path. Compared what the catalog could tell the shopper in each case.
+- **Decision & justification:** I removed the separate 404 check because the existing response.ok check already covers it. I want to handle it like other HTTP errors.
+- **Concepts explained:** A successful response with an empty array means the catalog is empty. A 404 makes fetchProducts throw, so the store can report a failed request.
+- **TODO:** Finish the asynchronous loadProducts action and update the request status on success and failure.
+- **Follow-up:** The student added loadProducts and a nullable error message. Loading clears the old error and success stores the products. TypeScript flagged the undeclared message in the catch block, and Oxlint flagged the unused err. Discussed checking whether a caught value is an Error before reading its message and handling other thrown values. Oxfmt flagged the store and the products API module.
+- **Verification:** The student now checks err instanceof Error and uses a fallback message for other thrown values. TypeScript, Oxlint and Oxfmt passed. CatalogPage still shows the placeholder, so the request has yet to be verified through the UI.
+- **Skills used:** /review
+- **Catalog follow-up:** The student connected CatalogPage to the store with separate selectors, called loadProducts from an effect and passed products to ProductGrid. Discussed how the request status distinguishes a pending or failed first request from a successful empty catalog, and how the error field supplies the message. The page still renders the grid unconditionally.
+
+## 2026-12-28 — Catalog states, retry and visual review
+
+- **Did:** The student added separate loading, error and empty states. The browser displayed 20 products from FakeStore. Blocking the request in the browser showed the error. After unblocking it, Try again loaded all 20 products without a page refresh. TypeScript, Oxlint and the existing unit test passed. Oxfmt flagged src/routes/catalog.tsx.
+- **Options considered:** Compared the live page with the FORME shop frame and the existing Preview and EmptyBag styles in Figma Make. The grid spanned 1440 px while the header occupied 1200 px. The mockup has no dedicated catalog request states.
+- **Decision & justification:** The student reused loadProducts for retry and chose a separate catalog CSS Module, consistent with her earlier preference to keep styles easy to copy by component.
+- **Concepts explained:** Each early return renders its own markup. A wrapper in the successful branch cannot style the other branches. The reference's disabled button selector does not match the enabled retry button.
+- **TODO:** Apply the shared content width and style each request state. Check the empty response in the browser and review overlapping requests observed in development.
+- **Skills used:** /review, /figma-design-to-code
+- **Follow-up:** The student added the catalog CSS Module and bound its classes with classnames/bind. Loading and empty messages each use both state and message styles. The error branch uses a div to group the message and retry button because a React fragment has no DOM element to style. The store and request logic are unchanged.
+
+## 2026-12-28 — Catalog spacing and filter label review
+
+- **Did:** Reviewed the catalog and compared two temporary browser previews. No application files were changed during this review. TypeScript, lint, build, Vitest and Playwright passed. Oxfmt flagged ProductGrid.module.css and catalog.module.css. Coverage was 73.52% for statements and 73.77% for lines.
+- **Options considered:** Compared lowercase labels with an initial capital, row and column gaps of 48/36 px and 60/48 px, and two sizes of the text plus in the existing 48 px button.
+- **Decision & justification:** The student wants more space because adjacent cards look crowded. She previously chose a text plus and is considering the filter label casing. The exact styling is still open.
+- **Concepts explained:** Changing the first letter in CSS preserves the original category used for comparisons. The font's line box and the visible plus can have different centers.
+- **TODO:** Choose spacing and type size, connect the category and bag actions, format the two stylesheets and expand test coverage (docs/TASK.md, features 3 and 8).
+- **Skills used:** /review
+- **Follow-up:** The student chose 60 px between rows and 48 px between columns because the cards looked crowded. She set the text plus to 40 px with weight 300 and kept the filter labels lowercase for consistency with the API categories.
+
+**2026-12-28 — Note:** The student edited the catalog styling entry in CHANGELOG.md directly. The assistant had applied the existing CSS classes in catalog.tsx.

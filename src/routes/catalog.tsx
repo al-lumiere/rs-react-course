@@ -7,11 +7,32 @@ import styles from '../styles/catalog.module.css';
 
 const cx = classNames.bind(styles);
 
+type CatalogSearch = {
+  category?: string;
+};
+
 export const Route = createFileRoute('/catalog')({
   component: CatalogPage,
+  validateSearch: (search: Record<string, unknown>): CatalogSearch => {
+    if (typeof search.category === 'string' && search.category.trim() !== '') {
+      return { category: search.category.trim() };
+    }
+
+    return {};
+  },
 });
 
 function CatalogPage() {
+  const { category } = Route.useSearch();
+  const navigate = Route.useNavigate();
+
+  function handleCategoryChange(selectedCategory?: string): void {
+    void navigate({
+      to: '.',
+      search: selectedCategory ? { category: selectedCategory } : {},
+    });
+  }
+
   const products = useShopStore((state) => state.products);
   const status = useShopStore((state) => state.status);
   const error = useShopStore((state) => state.error);
@@ -42,7 +63,11 @@ function CatalogPage() {
 
   return (
     <div className={cx('catalog')}>
-      <ProductGrid items={products} />
+      <ProductGrid
+        items={products}
+        onCategoryChange={handleCategoryChange}
+        selectedCategory={category}
+      />
     </div>
   );
 }

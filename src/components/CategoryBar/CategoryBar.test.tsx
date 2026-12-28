@@ -4,7 +4,7 @@ import { CategoryBar } from "./CategoryBar";
 
 describe("CategoryBar", () => {
   it("renders all category chips with expected aria-pressed states", () => {
-    render(<CategoryBar categories={["bags", "apparel"]} />);
+    render(<CategoryBar categories={["bags", "apparel"]} onCategoryChange={() => {}} />);
 
     expect(screen.getByRole("button", { name: "all" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "bags" })).toHaveAttribute("aria-pressed", "false");

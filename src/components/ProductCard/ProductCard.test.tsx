@@ -21,7 +21,7 @@ describe("ProductCard", () => {
     render(<ProductCard item={item} onAdd={onAdd} />);
 
     expect(screen.getByRole("heading", { name: "Backpack" })).toBeInTheDocument();
-    expect(screen.getByText("$109.95")).toBeInTheDocument();
+    expect(screen.getByText("$109,95")).toBeInTheDocument();
     expect(screen.getByText("bags")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Add Backpack to bag" }));

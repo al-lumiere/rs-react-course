@@ -21,6 +21,7 @@
 - **Options considered:** One store or two, repeated entries or one entry per product, and saving the cart alone or together with the catalog. Compared quantity updates, price freshness and how to identify unavailable products.
 - **Decision & justification:** One store with one cart entry per product. Студентке удобнее менять и показывать `quantity` напрямую, чем каждый раз считать товары с одинаковым ID. Название помогает узнать товар, если он исчез из каталога. При открытии корзины цены запрашиваются заново, поскольку они могли измениться.
 - **Concepts explained:** Derived totals, immutable updates and selective persistence with Zustand's `persist` and `partialize`.
+- **Catalog state:** Студентка выбрала параметр `category` в URL для фильтра каталога. Обсудили также локальное состояние и Zustand. Параметр можно прочитать при перезагрузке страницы и передать вместе со ссылкой.
 - **Skills used:** /options, /review, /state-review.
 
 ## 2026-12-28 — E2E scope and structure

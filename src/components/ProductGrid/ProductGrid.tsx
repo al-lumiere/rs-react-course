@@ -9,22 +9,32 @@ const cx = classNames.bind(styles);
 
 type ProductGridProps = {
   items: Product[];
+  selectedCategory?: string;
+  onCategoryChange: (category?: string) => void;
 };
 
-export function ProductGrid({ items }: ProductGridProps) {
+export function ProductGrid({ items, selectedCategory, onCategoryChange }: ProductGridProps) {
   const categories = [...new Set(items.map((item) => item.category))];
   const addToCart = useShopStore((state) => state.addToCart);
+
+  const filteredProducts = selectedCategory
+    ? items.filter((item) => item.category === selectedCategory)
+    : items;
 
   return (
     <section className={cx('product-grid')} aria-labelledby="shop-heading">
       <div className={cx('product-grid__intro')}>
         <h1 id="shop-heading">
-          Shop all <sup>{items.length}</sup>
+          Shop all <sup>{filteredProducts.length}</sup>
         </h1>
-        <CategoryBar categories={categories} />
+        <CategoryBar
+          categories={categories}
+          selectedCategory={selectedCategory}
+          onCategoryChange={onCategoryChange}
+        />
       </div>
       <ul className={cx('product-grid__list')}>
-        {items.map((item) => {
+        {filteredProducts.map((item) => {
           return <ProductCard key={item.id} item={item} onAdd={() => addToCart(item.id)} />;
         })}
       </ul>

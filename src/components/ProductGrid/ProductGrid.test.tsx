@@ -47,7 +47,7 @@ describe("ProductGrid", () => {
   });
 
   it("renders heading count, unique categories, and products", () => {
-    render(<ProductGrid items={items} />);
+    render(<ProductGrid items={items} onCategoryChange={() => {}} />);
 
     expect(screen.getByRole("heading", { name: "Shop all 3" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "all" })).toHaveAttribute("aria-pressed", "true");
@@ -58,7 +58,7 @@ describe("ProductGrid", () => {
 
   it("calls store addToCart with numeric item id on add click", async () => {
     const user = userEvent.setup();
-    render(<ProductGrid items={items} />);
+    render(<ProductGrid items={items} onCategoryChange={() => {}} />);
 
     await user.click(screen.getByRole("button", { name: "Add T-shirt to bag" }));
 
@@ -67,7 +67,7 @@ describe("ProductGrid", () => {
   });
 
   it("renders empty grid state with count 0", () => {
-    render(<ProductGrid items={[]} />);
+    render(<ProductGrid items={[]} onCategoryChange={() => {}} />);
 
     expect(screen.getByRole("heading", { name: "Shop all 0" })).toBeInTheDocument();
     expect(screen.queryAllByRole("heading", { level: 2 })).toHaveLength(0);

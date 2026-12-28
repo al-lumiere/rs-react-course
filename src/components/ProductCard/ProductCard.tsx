@@ -1,5 +1,6 @@
 import classNames from 'classnames/bind';
 import type { Product } from '../../types';
+import { formatPrice } from '../../utils/formatPrice';
 import styles from './ProductCard.module.css';
 
 const cx = classNames.bind(styles);
@@ -25,7 +26,7 @@ export function ProductCard({ item, onAdd }: ProductCardProps) {
       </div>
       <div className={cx('product-card__details')}>
         <h2>{item.title}</h2>
-        <p className={cx('product-card__price')}>${item.price}</p>
+        <p className={cx('product-card__price')}>{formatPrice(item.price)}</p>
         <p className={cx('product-card__category')}>{item.category}</p>
       </div>
     </li>

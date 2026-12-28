@@ -108,3 +108,177 @@
 - **Follow-up:** The student confirmed the bag mask changes color and applied the same approach to the switch. After combining the base and conditional classes in a single cx call, the student confirmed the switch works and TypeScript passed.
 - **TODO:** Format ThemeToggle.tsx with Oxfmt.
 - **Skills used:** /review
+
+## 2026-12-28 — Cart item data and navigation
+
+- **Did:** Discussed cart data and the transition between the catalog and the bag before implementation.
+- **Options considered:** Product ID and quantity or a product snapshot and quantity. Separate pages or a flyout. Discussed what is available before the catalog loads and how to check navigation (docs/state-management.md and docs/router.md).
+- **Decision & justification:** I chose product ID and quantity and separate pages for the catalog and bag. Reasons for both choices are still open.
+- **Concepts explained:** The distinction between a product reference and a snapshot, and between an in-app transition and a reload.
+- **TODO:** Capture the student's reasons for choosing ID and quantity and separate pages. The loading behavior is recorded below.
+
+## 2026-12-28 — Zustand store structure
+
+- **Did:** Compared how the catalog and cart would supply data to the bag summary.
+- **Options considered:** One store with two sections or two stores. Considered price lookup, selective subscriptions, persistence and test isolation (docs/state-management.md, Questions to weigh).
+- **Decision & justification:** I chose one Zustand store because it seemed more convenient to me.
+- **Concepts explained:** A selector reads part of the state. The cart item references a product by ID.
+- **TODO:** Define the store's state and actions.
+
+## 2026-12-28 — Product and cart item types
+
+- **Did:** The student defined Product and CartItem in src/types.ts. Checked the six product fields against FakeStore API product 1. TypeScript and Oxlint passed. Oxfmt flagged src/types.ts.
+- **Options considered:** Model only the fields used by the UI or include the nested rating. Reviewed product references versus snapshots and the Zustand TypeScript guide in docs/state-management.md.
+- **Decision & justification:** The student used the previously chosen ID and quantity for cart items. Her rationale for this choice is still open.
+- **Concepts explained:** A TypeScript type can describe a subset of an API response.
+- **TODO:** Model the catalog request lifecycle.
+- **Skills used:** /review
+
+## 2026-12-28 — Catalog request status
+
+- **Did:** Discussed distinguishing a pending request, a successful empty response and a failure. The student formatted src/types.ts.
+- **Options considered:** One status field or separate loading and error fields. Compared which states can be represented before, during and after the request.
+- **Decision & justification:** I chose a status with four values: idle, loading, success and error. My reason for choosing this representation is still open.
+- **Concepts explained:** Request status and the number of products returned describe separate things.
+- **TODO:** The student defined RequestStatus in src/types.ts. Decide where to coordinate the request.
+
+## 2026-12-28 — Catalog request trigger
+
+- **Did:** Discussed when to start loading products on a direct visit to the bag and on navigation back to the catalog.
+- **Options considered:** Trigger loading from App or from individual pages. Compared which components mount on each route and when another request is needed.
+- **Decision & justification:** I initially considered starting the request in App. I later chose to recheck prices each time the bag opens because prices may change while I browse.
+- **Concepts explained:** The component triggering a request and the function handling its lifecycle can live in different places.
+- **TODO:** Catalog trigger resolved below. Decide where the async request logic lives.
+
+## 2026-12-28 — Cart total after a reload
+
+- **Did:** Walked through reopening the bag after the price of two shirts changed from $20 to $25 each.
+- **Options considered:** Display the cached total while refreshing, use a cache with an expiration time, or wait for the current prices. Compared what the shopper sees before and after the API responds.
+- **Decision & justification:** I want to show that the total is loading and then display $50. Prices can change and I don't want the shopper to expect a different price from the current one.
+- **Concepts explained:** A restored cart quantity can be available before current prices arrive.
+- **TODO:** Verify the direct visit and navigation scenarios once the bag is implemented.
+
+## 2026-12-28 — Refresh prices on every bag visit
+
+- **Did:** Traced a price change between browsing the catalog and opening the bag without reloading.
+- **Options considered:** Request prices only on startup or refresh on every bag visit. Compared the price shown to the shopper when navigating and reloading.
+- **Decision & justification:** I want to check prices every time the bag opens because a price can change and the shopper could expect to pay a different amount.
+- **Concepts explained:** Request timing is independent of store count. FakeStore cart records contain quantities and product IDs, while product records supply prices.
+- **TODO:** Decide how to fetch product prices.
+
+## 2026-12-28 — Bag loading and error feedback
+
+- **Did:** Discussed the bag while waiting for current prices and after a failed request.
+- **Options considered:** Loading text or an indicator. A bag error with retry or a visibly unconfirmed cached total.
+- **Decision & justification:** I want a general bag error with a retry button. I don't want the shopper to rely on a price that may have changed.
+- **Concepts explained:** Failed requests and pending requests are distinct UI states.
+- **TODO:** Choose between loading text and a spinner.
+
+## 2026-12-28 — Product card review
+
+- **Did:** The student wrote ProductCard with a text plus. Reviewed the button, price, accessible name and responsive styles. TypeScript passed, lint reported a redundant fragment and Oxfmt flagged both card files.
+- **Options considered:** Image or text glyph for the add button. Compared how size, weight, color and alignment apply to the glyph.
+- **Decision & justification:** I want a plain text plus because I don't like using an image for this control.
+- **Concepts explained:** Font inheritance, grid centering, JSX text and named container queries.
+- **TODO:** Check the rendered card in both themes once mounted in the catalog.
+- **Skills used:** /review
+
+## 2026-12-28 — Product card follow-up and mobile scope
+
+- **Did:** The student adjusted plus typography and color, removed the extra fragment, corrected the price markup and accessible button label, and removed the mobile rules. TypeScript, lint, the starter unit test and build passed. Formatting flagged five files.
+- **Options considered:** Work on responsive styles now or revisit them after the core catalog and bag flows. Compared time left before submission and the features in docs/TASK.md.
+- **Decision & justification:** I don't need the mobile styles right now. I want to revisit them at the end if there is time.
+- **Concepts explained:** Inherited font families, leftover preview selectors and the list structure around a card.
+- **TODO:** Check the heading font, remove unused preview selectors, format the files and replace the starter heading checks when the catalog is mounted.
+- **Skills used:** /review
+
+## 2026-12-28 — Category values and list rendering
+
+- **Did:** The student drafted a Category union and plans to render category buttons and product cards with map. TypeScript reported string delimiter errors in src/types.ts:1.
+- **Options considered:** Quote a string containing an apostrophe with double quotes or escape the apostrophe. Compared a typed array with deriving a union from a constant list.
+- **Decision & justification:** The student wants typed categories to describe the available values more precisely than string. She plans to use map for both lists.
+- **Concepts explained:** Literal types are erased at runtime. A filter can represent all products, and a list item needs a stable key.
+- **TODO:** Check the category buttons after the grid supplies their data.
+
+## 2026-12-28 — Derive category buttons from loaded products
+
+- **Did:** The student corrected the apostrophes in the category literals and outlined how ProductGrid will supply CategoryBar.
+- **Options considered:** Fixed labels, a separate categories request or unique values from loaded products. Discussed what happens to a category without products. Compared a hook, reading products in CategoryBar and passing an array from ProductGrid (docs/state-management.md, Choosing the Right State Management Solution).
+- **Decision & justification:** I want to use the products we already loaded, get distinct categories with Set in ProductGrid and pass the resulting array to CategoryBar as props. I want to avoid hardcoding the list.
+- **Concepts explained:** Derived data, Set uniqueness and the distinction between the full catalog and the filtered list.
+- **TODO:** The student changed Product.category to string. Check that filtering keeps the other category buttons available.
+
+## 2026-12-28 — CategoryBar props review
+
+- **Did:** Reviewed the student's CategoryBar and ProductGrid drafts. TypeScript stopped at the array syntax. Oxlint flagged the missing list key, the tab stop on the list and the unused ProductCard import.
+- **Options considered:** Derive categories in ProductGrid, in CategoryBar or in a hook. Compared what information each consumer needs (docs/state-management.md, Choosing the Right State Management Solution).
+- **Decision & justification:** I want to keep Set in ProductGrid and pass the array through props because I want CategoryBar to stay simple.
+- **Concepts explained:** The props object and its array field have different types. The grid and category bar render lists with different root elements.
+- **TODO:** Fix the array type and props access, pass the categories from the grid and check the active filter.
+- **Skills used:** /review
+
+## 2026-12-28 — Catalog page starts the request
+
+- **Did:** Compared the student's earlier routing project with the proposed catalog and grid data flow. The student corrected the CategoryBar array type and destructured its props.
+- **Options considered:** Trigger loading from App, the catalog page or ProductGrid. Compared direct page entry and the data the list receives (docs/router.md and docs/state-management.md).
+- **Decision & justification:** I want the catalog page to start loading and pass the products to the grid because the same separation made sense to me in the routing task.
+- **Concepts explained:** The route can initiate loading while the grid renders a typed array. Response shapes differ between APIs.
+- **TODO:** Connect ProductGrid to products and select the mechanism for running the request.
+
+## 2026-12-28 — TanStack Router setup
+
+- **Did:** Checked the student's file routes, package.json and Vite setup against the previous routing branch and TanStack's Vite installation guide.
+- **Options considered:** React Router, TanStack Router or no router. Discussed separate addresses, navigation, refresh behavior and familiarity with the previous routing task (docs/router.md).
+- **Decision & justification:** The student requested TanStack Router for the file routes already started. Her reason for the specific library is still open.
+- **Concepts explained:** The runtime router package and the Vite route generator have separate roles.
+- **TODO:** Both router packages are installed. Register the Vite plugin, create the root route and confirm the generated route types.
+
+## 2026-12-28 — Route types and grid review
+
+- **Did:** Reproduced TS2345 in both file routes and compared the setup with the student's routing branch. Inspected the category derivation, product keys, heading and list markup. Oxlint reported a missing category key and an extra list tab stop.
+- **Options considered:** Reviewed the already selected file-based routing and category derivation against docs/README.md (Router) and the TanStack Vite installation guide.
+- **Decision & justification:** The student applied her earlier decision to derive unique category names in ProductGrid and pass the array to CategoryBar to keep the bar simple.
+- **Concepts explained:** Generated route types, keys on sibling elements, and JSX expressions versus literal text.
+- **Follow-up:** The student registered the Vite plugin and added the root layout. Route generation, TypeScript and lint passed. At /catalog, Chromium showed the starter heading and zero headers. App still renders the starter content and the generated route tree is not mounted.
+- **TODO:** Connect the router to the rendered tree and check theme access in the header. Update the starter heading checks when replacing the placeholder.
+- **Skills used:** /review
+
+## 2026-12-28 — RouterProvider placement
+
+- **Did:** Traced the provider hierarchy and module imports from App through the root layout and the theme switch.
+- **Options considered:** Render RouterProvider inside App or pass it as children from main.tsx. Examined provider scope, router identity across theme changes and import cycles (docs/context-api.md and docs/router.md).
+- **Decision & justification:** I chose the first option, rendering RouterProvider inside App under ThemeContext. I am still unsure how to justify the placement.
+- **Concepts explained:** The order of providers in the React tree and the direction of module imports are separate concerns.
+- **TODO:** Capture the student's reasoning and check direct catalog entry, the header and switching themes after wiring the router.
+
+## 2026-12-28 — Pre-break catalog checkpoint
+
+- **Did:** The student added the route tree, root layout and catalog route, passed categories to CategoryBar and added keys and an item count. TypeScript, lint, harness verification, the starter unit test and build passed. Oxfmt flagged nine files. App still shows the starter content.
+- **Options considered:** Preview the grid with local data or wait for the API. Discussed what can be checked before leaving and which tests depend on the placeholder (docs/TASK.md and docs/router.md).
+- **Decision & justification:** I want to finish routing and push these changes together because the header was visible in the last commit and is missing from the current page. The API request can wait.
+- **Concepts explained:** Generating the route tree and rendering it are separate steps.
+- **TODO:** Verify the redirect from /, direct entry to /catalog, one visible header and the theme switch. Review the starter assertions, format and run checks before pushing.
+- **Follow-up:** The student mounted RouterProvider under ThemeContext in App. Browser verification confirmed that / redirects to /catalog. Both entry points showed one header, and the switch changed the HTML theme from light to dark. ThemeToggle still imports ThemeContext from App, creating a circular import through the route tree. Discussed sharing one context object from a separate module while keeping theme state in App.
+- **Follow-up:** The student moved the context and its types into src/ThemeContext.ts. TypeScript initially reported a stale import from App in ThemeToggle. After the import changed, type checking passed. A fresh browser session on the running development server showed one header at /catalog, both after the redirect and on direct entry.
+- **Skills used:** /debug-coach
+
+## 2026-12-28 — Pre-push review of routing, theme and catalog components
+
+- **Did:** Reviewed the tracked and new files. TypeScript, the production build, lint and project integrity checks passed. In the built app, both the redirect from / and direct entry to /catalog showed one header. Switching light → dark → light changed the page background on both visits.
+- **Options considered:** Compared the current checks with the previous routing project and the unit and E2E testing sections of docs/README.md. Looked at which UI is stable across routes and which content is temporary.
+- **Decision & justification:** The student wants the header and routing working before pushing the changes together. Test scope remains open.
+- **Concepts explained:** A synchronous query can run before the router renders its first match. A generated file can be overwritten on the next route change.
+- **TODO before commit:** Oxfmt only flagged src/routeTree.gen.ts. Compare .oxfmtrc.json:7 with the ignorePatterns used on routing_al-lumiere. The build imports the generated tree before Vite runs.
+- **TODO before push:** src/App.test.tsx:9 queries the removed Mini-shop heading immediately after render. The first DOM snapshot is empty. Both pnpm test and pnpm coverage failed, so coverage percentages are still unknown. The Playwright assertion at e2e/example.spec.ts:8 waits for the same removed heading and timed out (docs/TASK.md, features 8 and 9).
+- **Catalog follow-up:** src/routes/catalog.tsx:10 still shows temporary content. ProductGrid.tsx:26 passes an empty add handler. CategoryBar.tsx:14–21 has static pressed states and no handlers. CategoryBar.module.css:23 requires a disabled button for the selected style. Header.module.css:31 also limits the bag layout to the disabled state, so enabling the button would remove its styling (docs/TASK.md, features 3 and 4).
+- **Cleanup:** ProductGrid.module.css:5 and :30 still reference the design preview and an unloaded font family. Header.tsx:18 references an undefined empty-count class. The JSX braces around ThemeToggle and CategoryBar are redundant.
+- **Skills used:** /review
+- **Follow-up:** The student replaced the obsolete heading query in App.test.tsx with a visibility check for the Switch theme button. The role and name match the markup. Vitest reported that toBeVisible received a Promise because findByRole had not been awaited. Compared the assertion with the student's previous routing test. Oxfmt still flagged App.test.tsx and routeTree.gen.ts because the new ignore pattern has a leading dot absent from the generated filename.
+
+## 2026-12-28 — Router and catalog component checkpoint
+
+- **Did:** The student corrected the formatter pattern, awaited the theme button in Vitest, updated the Playwright assertion and cleaned up the catalog and header styles. The build, lint, formatting, Vitest and Playwright passed. Both smoke tests check that the theme button is visible.
+- **Options considered:** The starter heading was removed. The student tried the button's accessible name as a check for the shared header after navigation (docs/README.md, unit and E2E testing).
+- **Decision & justification:** The student chose to save the routing and component work together now to leave time for the rest of the shop. The full set of user journeys remains open.
+- **Concepts explained:** Passing the current tests and meeting the coverage thresholds are separate checks.
+- **TODO:** Coverage is below the configured thresholds for statements (63.15%), lines (66.66%) and functions (47.61%). ProductGrid, ProductCard and CategoryBar are still untested. Connect the catalog page to the store, cover the catalog and theme behavior, and update the test titles that still refer to the starting heading.

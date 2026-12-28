@@ -23,10 +23,3 @@
 .icon-dark {
   mask: url('../../assets/sun.svg') center / contain no-repeat;
 }
-
-@container specimen (max-width: 650px) {
-  .theme-toggle {
-    width: 40px;
-    height: 40px;
-  }
-}

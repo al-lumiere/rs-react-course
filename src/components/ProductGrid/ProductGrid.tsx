@@ -1,0 +1,31 @@
+import classNames from 'classnames/bind';
+import styles from './ProductGrid.module.css';
+import { CategoryBar } from '../CategoryBar/CategoryBar';
+import { ProductCard } from '../ProductCard/ProductCard';
+import type { Product } from '../../types';
+
+const cx = classNames.bind(styles);
+
+type ProductGridProps = {
+  items: Product[];
+};
+
+export function ProductGrid({ items }: ProductGridProps) {
+  const categories = [...new Set(items.map((item) => item.category))];
+
+  return (
+    <section className={cx('product-grid')} aria-labelledby="shop-heading">
+      <div className={cx('product-grid__intro')}>
+        <h1 id="shop-heading">
+          Shop all <sup>{items.length}</sup>
+        </h1>
+        <CategoryBar categories={categories} />
+      </div>
+      <ul className={cx('product-grid__list')}>
+        {items.map((item) => {
+          return <ProductCard key={item.id} item={item} onAdd={() => {}} />;
+        })}
+      </ul>
+    </section>
+  );
+}

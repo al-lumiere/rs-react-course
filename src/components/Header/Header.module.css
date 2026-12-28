@@ -28,7 +28,7 @@
   align-items: center;
   gap: 10px;
 }
-.forme-header__bag:disabled {
+.forme-header__bag {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -58,24 +58,4 @@
   height: 19px;
   background-color: currentColor;
   mask: url('../../assets/bag.svg') center / contain no-repeat;
-}
-
-@container specimen (max-width: 650px) {
-  .forme-header {
-    width: calc(100% - 36px);
-    height: 72px;
-  }
-  .forme-header__wordmark {
-    font-size: 36px;
-    gap: 4px;
-  }
-  .forme-header__wordmark sup {
-    font-size: 12px;
-    margin-top: 9px;
-  }
-  .forme-header__bag:disabled {
-    width: 126px;
-    height: 40px;
-    font-size: 13px;
-  }
 }

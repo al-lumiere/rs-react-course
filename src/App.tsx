@@ -7,20 +7,22 @@
  * record each decision in CHANGELOG.md.
  */
 
-import { createContext, useState, useEffect } from 'react';
-import { Header } from './components/Header/Header';
+import { useState, useEffect } from 'react';
+import type { Theme } from './ThemeContext';
+import { ThemeContext } from './ThemeContext';
+import { RouterProvider, createRouter } from '@tanstack/react-router';
+import { routeTree } from './routeTree.gen';
 
-type Theme = 'light' | 'dark';
-
-type ThemeContextValue = {
-  theme: Theme;
-  toggleTheme: () => void;
-};
-
-export const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'light',
-  toggleTheme: () => {},
+const router = createRouter({
+  routeTree,
+  basepath: import.meta.env.BASE_URL,
 });
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+}
 
 export function App() {
   const [theme, setTheme] = useState<Theme>('light');
@@ -35,15 +37,7 @@ export function App() {
 
   return (
     <ThemeContext value={{ theme, toggleTheme }}>
-      <Header />
-      <main>
-        <h1>Mini-shop — start here</h1>
-        <p>
-          Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-          assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-          <code>CHANGELOG.md</code>.
-        </p>
-      </main>
+      <RouterProvider router={router} />
     </ThemeContext>
   );
 }

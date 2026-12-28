@@ -1,6 +1,6 @@
 import classNames from 'classnames/bind';
 import { useContext } from 'react';
-import { ThemeContext } from '../../App';
+import { ThemeContext } from '../../ThemeContext';
 import styles from './ThemeToggle.module.css';
 
 const cx = classNames.bind(styles);

@@ -1,0 +1,106 @@
+.cart-item {
+  display: grid;
+  grid-template-columns: min(144px, 24%) minmax(0, 1fr);
+  gap: 24px;
+  min-height: 184px;
+  padding-block: 16px 17px;
+  border-top: 1px solid var(--rule);
+}
+
+.cart-item__photo {
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.cart-item__details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr;
+  align-items: baseline;
+  gap: 4px 24px;
+  min-width: 0;
+  padding-bottom: 14px;
+}
+
+.cart-item h2 {
+  overflow: hidden;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 33px;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cart-item__price {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.cart-item__each {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 21px;
+}
+
+.cart-item__quantity {
+  display: flex;
+  align-self: end;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 120px;
+  width: max-content;
+  height: 42px;
+  padding-inline: 5px;
+  border: 1px solid var(--control-rule);
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cart-item__quantity button,
+.cart-item__remove {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cart-item__quantity button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 100%;
+  border-radius: 50%;
+  color: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.cart-item__quantity button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cart-item__remove {
+  align-self: end;
+  justify-self: end;
+  height: 42px;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cart-item__quantity button:enabled:hover,
+.cart-item__remove:hover {
+  color: var(--accent);
+}

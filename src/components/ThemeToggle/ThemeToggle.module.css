@@ -1,0 +1,25 @@
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--control-rule);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.toggle-icon {
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  color: var(--ink);
+}
+
+.icon-light {
+  mask: url('../../assets/moon.svg') center / contain no-repeat;
+}
+
+.icon-dark {
+  mask: url('../../assets/sun.svg') center / contain no-repeat;
+}

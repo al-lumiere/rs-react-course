@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(#fcfcf9, #18191b);
+  --ink: light-dark(#191917, #fcfcf9);
+  --muted: light-dark(#62625e, #bdbdbd);
+  --rule: light-dark(#ddddd8, #444447);
+  --control-rule: light-dark(#ddddd8, #424345);
+  --panel: light-dark(#f0f0eb, #26272a);
+  --accent: light-dark(#273cff, #dfff61);
+  --accent-ink: light-dark(#fff, #191917);
+  --inverse: light-dark(#191917, #fcfcf9);
+  --inverse-ink: light-dark(#fcfcf9, #18191b);
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+fieldset {
+  margin: 0;
+}
+
+ul,
+fieldset {
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  min-inline-size: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:disabled {
+  opacity: 1;
+  color: inherit;
+}
+
+img {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 14;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--canvas);
+  color: var(--ink);
+}

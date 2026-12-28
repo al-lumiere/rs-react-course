@@ -1,0 +1,62 @@
+.forme-header {
+  width: min(1200px, calc(100% - clamp(36px, 9.09cqw, 120px)));
+  height: 94px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.forme-header__wordmark {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 51px;
+  letter-spacing: -0.08em;
+}
+.forme-header__wordmark sup {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: normal;
+}
+.forme-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.forme-header__cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 144px;
+  height: 46px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--inverse);
+  color: var(--inverse-ink);
+  font-size: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.forme-header__badge {
+  width: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-align: center;
+  font:
+    700 12px/22px 'DM Sans',
+    sans-serif;
+  font-variation-settings: 'opsz' 14;
+}
+.cart-icon {
+  width: 19px;
+  height: 19px;
+  background-color: currentColor;
+  mask: url('../../assets/bag.svg') center / contain no-repeat;
+}

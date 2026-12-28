@@ -1,0 +1,27 @@
+.category-bar {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.category-bar li {
+  flex: none;
+}
+.category-bar__chip {
+  height: 42px;
+  padding-inline: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 45px;
+  background: transparent;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.category-bar__chip[aria-pressed='true'] {
+  background: var(--inverse);
+  color: var(--inverse-ink);
+  border-color: transparent;
+}

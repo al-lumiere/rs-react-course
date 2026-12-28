@@ -1,11 +1,47 @@
-import { render, screen } from '@testing-library/react';
-import { App } from './App';
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { App } from "./App";
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
-describe('App', () => {
-  it('renders the starting heading', () => {
+vi.mock("./api/products", () => ({
+  fetchProducts: vi.fn().mockResolvedValue([]),
+}));
+
+describe("App ThemeContext", () => {
+  beforeEach(() => {
+    vi.stubGlobal("scrollTo", vi.fn());
+    delete document.documentElement.dataset.theme;
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("provides light theme by default and sets document.documentElement.dataset.theme", async () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
+
+    expect(await screen.findByRole("button", { name: "Switch theme" })).toBeVisible();
+    await waitFor(() => {
+      expect(document.documentElement.dataset.theme).toBe("light");
+    });
+  });
+
+  it("toggles theme to dark and back to light via context toggleTheme", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const button = await screen.findByRole("button", { name: "Switch theme" });
+
+    await user.click(button);
+
+    await waitFor(() => {
+      expect(document.documentElement.dataset.theme).toBe("dark");
+    });
+
+    await user.click(button);
+
+    await waitFor(() => {
+      expect(document.documentElement.dataset.theme).toBe("light");
+    });
   });
 });

@@ -28,7 +28,7 @@
   align-items: center;
   gap: 10px;
 }
-.forme-header__bag {
+.forme-header__cart {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -41,6 +41,7 @@
   color: var(--inverse-ink);
   font-size: 14px;
   white-space: nowrap;
+  text-decoration: none;
 }
 .forme-header__badge {
   width: 22px;
@@ -53,7 +54,7 @@
     sans-serif;
   font-variation-settings: 'opsz' 14;
 }
-.bag-icon {
+.cart-icon {
   width: 19px;
   height: 19px;
   background-color: currentColor;

@@ -358,3 +358,96 @@
 - **Concepts explained:** Each cart row displays its own quantity. The badge sums quantities across rows.
 - **TODO:** Use the same total for the visible count and its accessible label. Check that an empty bag shows zero.
 - **Follow-up:** The student connected the product card click to addToCart and used the sum of quantities for the badge and its accessible label. She confirmed that the counter works. TypeScript and lint passed. Oxfmt flagged src/store/useShopStore.ts.
+
+## 2026-12-28 — Cart quantity action review
+
+- **Did:** Reviewed the student's increaseQuantity and decreaseQuantity drafts. Verified that the Your bag link points to the registered /cart route. The page is still empty.
+- **Options considered:** Return a partial state object explicitly from a block or implicitly from an arrow expression. See the Zustand updating state guide linked in docs/state-management.md. At one unit, the minus control could remove the item or stop at one with a separate removal control.
+- **Decision & justification:** I chose one row per product ID so I can display its quantity directly without counting duplicate rows. The behavior at one unit is still open.
+- **Concepts explained:** The action can return void while its set callback returns the updated cart. Mapping by ID preserves the other rows.
+- **TODO:** Fix the updater returns and closing brackets, decide how to handle the last unit, then connect the controls and verify the header count. TypeScript and lint currently report syntax errors in src/store/useShopStore.ts.
+- **Skills used:** /state-review
+
+## 2026-12-28 — Separate removal from quantity changes
+
+- **Did:** The student fixed the returns and closing brackets in both quantity actions and chose a separate Remove control.
+- **Options considered:** Remove the last unit with minus or disable minus at the lower limit. Feature 3 in docs/TASK.md requires quantity changes and removal without specifying a minimum.
+- **Decision & justification:** I want minus to stop at one unit because the design already has a separate Remove button.
+- **Concepts explained:** Checking the current quantity at zero allows a change from one to zero. Checking at one prevents that change.
+- **TODO:** Prevent decreaseQuantity from going below one, disable minus at one and connect the separate Remove button.
+- **Follow-up:** The student added the minimum quantity check and implemented removeFromCart using filter. Direct store checks confirmed that minus stops at one, an unknown ID preserves the cart contents, removing a product removes all its units, and removing the last item leaves an empty cart. The original rows remained unchanged. The UI controls are still pending.
+- **Checks:** TypeScript and the existing unit test passed. Oxlint warned about the store function length. Oxfmt flagged src/store/useShopStore.ts.
+- **Skills used:** /state-review
+- **Follow-up:** The student introduced MIN_QUANTITY for the lower limit and formatted the store. TypeScript and formatting now pass. Oxlint still reports a function length warning.
+
+## 2026-12-28 — Cart item props
+
+- **Did:** Defined what CartPage passes to each CartItem.
+- **Options considered:** Match products by ID in CartPage or look them up inside each CartItem. Compared which component reads from the store.
+- **Decision & justification:** I want CartPage to prepare the data so CartItem only displays one row and calls the handlers it receives through props.
+- **Concepts explained:** A callback can capture the row’s ID in CartPage.
+- **TODO:** Replace the array props with one product, its quantity and three callbacks. Connect the row to CartPage.
+- **Skills used:** /log-decision
+- **Follow-up:** The student implemented CartItem with one product, its quantity and the three callbacks. Reviewed the row and its CSS module. The class names match, and TypeScript passed. CartItem is not mounted on the cart route yet.
+- **Review findings:** Oxlint flagged the quantity group markup and a redundant boolean ternary. The group has no accessible name, and the Remove labels do not identify their products. The CSS uses a font family that differs from the loaded DM Sans family and lacks a distinct disabled style. Both files need formatting.
+- **Skills used:** /review, /a11y-review
+- **Follow-up:** The student switched to a fieldset, simplified the disabled condition and removed the incorrect font family. TypeScript, lint and the existing unit test passed. The two accessible labels still contain a literal placeholder. The disabled minus retains a pointer cursor, and the line and unit prices use different formats. CartItem.tsx and routes/cart.tsx need formatting. The row is ready to connect to CartPage for a visual check.
+- **Skills used:** /review, /a11y-review
+- **Follow-up:** The student connected the CartPage selectors and added loading, retry and empty states. Reviewed how map visits each entry and find looks up one matching record by ID. A missing match returns undefined. Rendering the list is still pending.
+- **Skills used:** /explain
+- **Follow-up:** The student mapped cart rows to CartItem and wired all three callbacks. TypeScript reported TS2322 on the product prop. The IDs are both numbers, but find can return undefined and CartItem expects a Product. The missing-product case is still open.
+- **Skills used:** /debug-coach
+- **Follow-up:** The student added an early return for a missing product and proposed showing an unavailable message. The current empty fragment renders no message. Discussed a keyed list item and the option to remove that row using the stored ID.
+
+## 2026-12-28 — Identifying unavailable items
+
+- **Did:** The student added a message for an unavailable product and noticed that it does not identify the affected item.
+- **Options considered:** Keep the title with each cart row or in a separate lookup by product ID. Consider what survives a page reload and how to handle a renamed product (docs/TASK.md, features 3 and 7).
+- **Decision & justification:** Deferred by student — a title would help identify the unavailable item, but I prefer to keep just the ID and quantity for now.
+- **Concepts explained:** The title is available when the shopper adds the product. If a later catalog response omits it, the stored ID alone cannot recover the title.
+- **TODO:** Revisit the fallback title when planning localStorage persistence. The unavailable row still needs a way to remove the item by ID.
+- **Skills used:** /options
+
+## 2026-12-28 — Title and image for unavailable items
+
+- **Did:** Checked where the store creates new cart rows and how quantity updates preserve existing fields. The student revisited the previous decision after asking how much work the change would take.
+- **Options considered:** Keep addToCart(id) and look up the product in state.products, or pass the product from ProductGrid. Compared the affected files and where the product is available when adding an item (docs/TASK.md, feature 3).
+- **Decision & justification:** I want to save the title and image if the change is small, so the shopper can identify an unavailable item.
+- **Concepts explained:** A type describes the row. The action must populate the fields when creating it. The image field holds a URL, and prices still come from the current catalog.
+- **TODO:** Choose where to get the two fields, populate them on first add and display them alongside Remove if the product disappears.
+- **Skills used:** /options
+
+## 2026-12-28 — Product lookup in addToCart
+
+- **Did:** The student added title and image to the CartItem type.
+- **Options considered:** Look up the product in the store or pass it from ProductGrid.
+- **Decision & justification:** I chose to keep addToCart(id) and look up the product in the store. I wanted a small change so shoppers can identify unavailable items.
+- **Concepts explained:** Each new cart row must include both required fields.
+- **TODO:** Handle a missing product and copy the title and image when creating a row.
+- **Skills used:** /log-decision
+- **Follow-up:** The student added the product lookup in addToCart. Reviewed why using the store as a fallback value does not exit the updater and why property access expressions need explicit keys in an object literal. The syntax error in the new row blocked TypeScript, lint, formatting and the test run. The unavailable row still shows only a generic message.
+- **Skills used:** /state-review
+
+## 2026-12-28 — Keep only the title for unavailable items
+
+- **Did:** The student removed image from CartItem. Each cart row now requires id, quantity and title. Product still includes image.
+- **Options considered:** Keep the title alone or keep both the title and image URL to identify unavailable products.
+- **Decision & justification:** I decided to keep only the title because the server might also remove the image.
+- **Concepts explained:** A stored URL still depends on the server hosting the file. A stored title remains readable when a product disappears from the catalog.
+- **TODO:** Handle a missing lookup in addToCart, assign the title when creating a row and show the saved title with Remove when a product becomes unavailable.
+- **Follow-up:** The student added the missing-product guard, saved the title and displayed it in the unavailable row. A direct store check confirmed that an unknown ID leaves the state unchanged, a second add raises the quantity to two, the title survives an empty catalog and removal by ID works. The unavailable row still has no Remove button.
+- **Checks:** TypeScript and the existing unit test passed. Oxlint reported two function length warnings. Oxfmt flagged cart.tsx and CartItem.module.css.
+- **Skills used:** /state-review
+- **Follow-up:** The student added a Remove button with the saved title in its accessible name. Its click handler passes the stored ID to removeFromCart. The button uses a class defined in CartItem.module.css, while the route binds cart.module.css. TypeScript, formatting and the existing unit test passed. Oxlint passed with two function length warnings. The existing test does not cover the unavailable row.
+- **Skills used:** /review
+
+## 2026-12-28 — Cart styles from FORME
+
+- **Did:** Compared the student's existing cart markup with the light, dark and empty cart frames in Figma. The student requested a styling pass on the two CSS Modules and their class bindings.
+- **Options considered:** Keep the bag naming from the design or match the cart naming in the project. Reviewed the local scope of CSS Modules and the earlier decision to separate styles by component.
+- **Decision & justification:** I want cart class names to match CartItem and the cart page. Keep the styles separate so I can work with each component individually.
+- **Concepts explained:** A class bound to the page stylesheet must be available in that module, even if another component has a button with the same name.
+- **TODO:** Align the existing cart elements with the reference and check the style bindings without changing shop behavior.
+- **Skills used:** /figma-design-to-code
+- **Follow-up:** The two cart-related header classes were renamed as well. The empty state uses the 68 px Figma icon as a mask. Loading, retry and unavailable states follow the existing shop styles. Text, handlers and store logic stayed unchanged.
+- **Checks:** Build, formatting and the existing unit test passed. Lint passed with the existing function length warnings. An isolated Playwright Chromium session displayed the production build at 1320 × 920 using live FakeStore data. The list measured 736 px across, each row 184 px tall and photos 144 × 144 px. Verified the populated and empty views in both themes. Simulated a slow request, a 503 and a missing item. Retry restored the list and removing the unavailable item changed the count from three to two.

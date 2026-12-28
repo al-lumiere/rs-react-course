@@ -1,5 +1,6 @@
 import classNames from 'classnames/bind';
 import styles from './Header.module.css';
+import { Link } from '@tanstack/react-router';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import { useShopStore } from '../../store/useShopStore';
 
@@ -16,13 +17,13 @@ export function Header() {
       </p>
       <div className={cx('forme-header__actions')}>
         <ThemeToggle />
-        <button className={cx('forme-header__bag')} type="button">
-          <span className={cx('bag-icon')} aria-hidden="true" />
+        <Link className={cx('forme-header__cart')} to="/cart">
+          <span className={cx('cart-icon')} aria-hidden="true" />
           Your bag
           <span className={cx('forme-header__badge')} aria-label={`${sum} items`}>
             {sum}
           </span>
-        </button>
+        </Link>
       </div>
     </header>
   );

@@ -9,7 +9,12 @@ type ShopStore = {
   error: string | null;
   loadProducts: () => Promise<void>;
   addToCart: (id: CartItem['id']) => void;
+  increaseQuantity: (id: CartItem['id']) => void;
+  decreaseQuantity: (id: CartItem['id']) => void;
+  removeFromCart: (id: CartItem['id']) => void;
 };
+
+const MIN_QUANTITY = 1;
 
 export const useShopStore = create<ShopStore>()((set) => ({
   products: [],
@@ -41,8 +46,38 @@ export const useShopStore = create<ShopStore>()((set) => ({
         };
       }
 
+      const foundProduct = state.products.find((product) => product.id === id);
+      if (!foundProduct) return state;
+
       return {
-        cart: [...state.cart, { id, quantity: 1 }],
+        cart: [...state.cart, { id, quantity: 1, title: foundProduct.title }],
+      };
+    }),
+
+  increaseQuantity: (id) =>
+    set((state) => {
+      return {
+        cart: state.cart.map((item) =>
+          item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
+        ),
+      };
+    }),
+
+  decreaseQuantity: (id) =>
+    set((state) => {
+      return {
+        cart: state.cart.map((item) =>
+          item.id === id && item.quantity > MIN_QUANTITY
+            ? { ...item, quantity: item.quantity - 1 }
+            : item,
+        ),
+      };
+    }),
+
+  removeFromCart: (id) =>
+    set((state) => {
+      return {
+        cart: state.cart.filter((item) => item.id !== id),
       };
     }),
 }));

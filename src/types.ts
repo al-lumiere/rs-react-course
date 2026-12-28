@@ -10,6 +10,7 @@ export type Product = {
 export type CartItem = {
   id: number;
   quantity: number;
+  title: string;
 };
 
 export type RequestStatus = 'idle' | 'loading' | 'success' | 'error';
